@@ -2,7 +2,7 @@
 
 Welcome to the Dog Biscuits wiki!
 
-* [DogBiscuits Overview](DogBiscuits-Overview)
+* DogBiscuits Overview - below
 * [The Anatomy of a Model](The-Anatomy-of-a-Model)
 * [Defining a New Model](Defining-a-New-Model)
 * [Adding a New Authority](Adding-a-New-Authority)
