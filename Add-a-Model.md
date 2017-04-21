@@ -33,7 +33,7 @@ These templates attend to address these questions:
 * Write tests!!!
 * Create a mock object in /spec/factories/works.rb
 * Test concerns in 'support'
-* Add a spec test in /spec/models/works/XXXX_spec.rb
+* Add a spec test in /spec/models/works/MODEL_spec.rb
 
 ## Create the Model
 

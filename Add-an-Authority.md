@@ -2,12 +2,10 @@
 
 ## Choosing which kind of authority
 
-See [Properties, Relations and Authorities](Properties_Relations_Authorities) for a description of the types of authority.
-
-1. External
-2. Local File-Based
-3. Local Table-Based
-4. Local Object-based
+1. External (Geonames, LC etc.) - where someone else maintains the authority and provides an API
+2. Local File-Based - where the list of terms is short and relatively static
+3. Local Table-Based – where the list of terms is longer than sensibly supported by YAML file (eg. languages); and/or where new terms need to be added dynamically
+4. Local Object-based – where we want to store the referenced resource as a repository object
 
 ## External
 
