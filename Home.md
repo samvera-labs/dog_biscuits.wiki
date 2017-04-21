@@ -6,8 +6,12 @@ DogBiscuits is a work-in-progress Gem for models and related code intended for u
 
 * [Overview](Overview)
 * [The Anatomy of a Model](The-Anatomy-of-a-Model)
-* [Defining a New Model](Defining-a-New-Model)
-* [Adding a New Authority](Adding-a-New-Authority)
+* [Properties, Relations and Authorities](Properties_Relations_Authorities)
+
+How to:
+
+* [Add a Model](Add-a-Model)
+* [Add an Authority](Add-an-Authority)
 
 Using DogBiscuits in a Hyrax application (a rough guide).
 

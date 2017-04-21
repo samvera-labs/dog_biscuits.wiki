@@ -8,6 +8,7 @@ DogBiscuits :dog: :cookie: provides a set of re-usable components. The code make
   - [FileSets](#FileSets)
   - [Works](#Works)
 - [Concerns](#Concerns)
+- [Callbacks](#Callbacks)
 - [Vocabs](#Vocabs)
 - [Validators](#Validators)
 - [Services](#Services)
@@ -88,6 +89,10 @@ The Concerns folder is structured for human navigation, like so:
 As a general rule:
 * if a metadata property is useful across multiple models, it will have it's own concern file (eg. metadata_properties/premis/has_restriction)
 * if a property is specific to a single model (and its children) it will be specified on the model itself or in a metadata_groupings concern
+
+## Callbacks
+
+Callbacks are a handy way of doing extra stuff before the record is saved (and at other times). For authorities, callbacks are used to construct a label from name parts for Places, People, Groups and Organisations. They are also used to ensure that the rdfs:label and skos:preflabel are the same.
 
 ## Vocabs
 

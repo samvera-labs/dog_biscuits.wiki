@@ -1,125 +1,193 @@
-## The Anatomy of a Model
+# The Anatomy of a Model
 
-A model is a set of instructions and rules for constructing an object of a particular type. For example, exam paper, shown below:
+A model is a set of instructions and rules for constructing an object of a particular type. This is how a model is put together in DogBiscuits :dog: :cookie::
 
-```
-    module DogBiscuits
-  # exam paper
-  class ExamPaper < Work
-
-    include DogBiscuits::AddExamPaperMetadata
-
-    type << ::RDF::URI.new('http://purl.org/spar/fabio/ExaminationPaper')
-
-    before_save :add_qualification_name_values
-
-    def exam_paper?
-      true
-    end
-
-    # Index additional fields into solr
-    class ExamPaperIndexer < Hyrax::WorkIndexer # Hydra::PCDM::PCDMIndexer
-      include DogBiscuits::IndexesExamPaper
-    end
-
-    def self.indexer
-      ExamPaperIndexer
-    end
-
-  end
-end
-```
-
-* ExamPaper inherits from Work (Work inherits from ActiveFedora::Base).
-* Work includes DogBiscuits::AddWorkBehaviour - this is a concern that bundles together desired behaviours and includes them into all Work objects - most of these behaviours come from Hyrax and HydraWorks (eg. create a Noid as the identifier).
-* ExamPaper has a method that is the same as the name of the Model (exam_paper?). The 'exam_paper?' method allows us to test if the given object is an ExamPaper - it returns true.
-* ExamPaper includes DogBiscuits::AddExamPaperMetadata - this concern bundles all of the metadata fields and related objects that we can use when creating an exam paper, eg. title, date of award, qualification name, subject
-* ExamPaper has a custom solr indexer
-
-All objects have an rdf:type, for ExamPaper, the type is: http://purl.org/spar/fabio/ExaminationPaper. Objects can have multiple types.
-
-### Concerns
-
-Concerns are chunks of re-usable code. They reduce duplication by making properties (and other code) available across multiple models using mixins. They are included in the Model that needs them. They can include other concerns (see the ones in /app/models/concerns/add_metadata). The one below adds a single dublin core field.
+## Thesis
 
 ```
 module DogBiscuits
- # DC.abstract
- module Abstract
-    extend ActiveSupport::Concern
-   included do
-     property :abstract, predicate: ::RDF::Vocab::DC.abstract,
-         multiple: false do |index|
-         index.as :stored_searchable, :sortable
-     end
-   end
- end
+  class Thesis < Work
+    include DogBiscuits::AddWorkBehaviour
+    include DogBiscuits::AddThesisMetadata
+
+    before_save :combine_dates
+
+    type << ::RDF::URI.new('http://purl.org/ontology/bibo/Thesis')
+
+    def thesis?
+      true
+    end
+
+    class ThesisIndexer < Hyrax::WorkIndexer
+      include DogBiscuits::IndexesThesis
+    end
+
+    def self.indexer
+      ThesisIndexer
+    end
+
+    # Create single date field from all dates.
+    def combine_dates
+      self.date = []
+      date << date_of_award
+    end
+  end
 end
+    
+```
+
+* Thesis inherits from Work (Work inherits from ActiveFedora::Base).
+* DogBiscuits::AddWorkBehaviour is a concern that bundles together desired behaviours
+* DogBiscuits::AddThesisMetadata is a concern that bundles together all metadata properties for Thesis
+* Thesis has the rdf:type http://purl.org/ontology/bibo/Thesis
+* The thesis? method allows us to test that the object is a thesis.
+* Thesis has a custom ThesisIndexer class; this includes the DogBiscuits::IndexesThesis indexer
+* The combine_dates method and before_save callback is used across different models to combine different dates into a single property dc:date - this allows for a single date search in the calling application
+* Inherited from Work are DogBiscuits::ValidateLabel (to ensure a title is present) and DogBiscuits::CommonMetadata (a set of common metadata properties available to all Works a la Hyrax::BasicMetadata)
+
+### AddThesisMetadata
+    
+```
+
+module DogBiscuits
+  module AddThesisMetadata
+    extend ActiveSupport::Concern
+    include DogBiscuits::Abstract
+    include DogBiscuits::Doi
+    include DogBiscuits::Orcid
+    include DogBiscuits::MainFile
+    include DogBiscuits::Department
+    include DogBiscuits::Qualification
+    include DogBiscuits::Advisor
+    include DogBiscuits::AwardingInstitution
+    include DogBiscuits::DateOfAward
+  end
+end
+    
+```
+
+### Properties
+
+These metadata property concerns make properties (and other code) available across multiple models using mixins. They are included in the Model that needs them.
+
+```
+module DogBiscuits
+  module DateOfAward
+    extend ActiveSupport::Concern
+
+    included do
+      property :date_of_award, predicate: ::RDF::Vocab::DC.dateAccepted, multiple: false do |index|
+        index.as :stored_searchable, :facetable, :dateable
+      end
+    end
+  end
+end
+
 ```
 
 ### Has and Belongs To Many
-Wherever the object of a predicate will be another repository object, use has_and_belongs_to_many. This is a bit misleading as really it's just has_many, but it is only possible to define a 'predicate' and restrict the object to being of a certain 'class' if we use has_and_belongs_to_many.
 
-In the following example we can add a creator object
-
-```
-my_creator_object = Agent.new
-my_thesis.creator_resource << my_creator_object
-```
-
-and in fedora we'd get 
+Wherever the object of a predicate is another repository object (and the relationship is not covered by PCDM or Hydra::Works), use has_and_belongs_to_many (HABM). 
+This is a bit misleading as really it's just has_many, but it is only possible to define a 'predicate' and restrict the object to being of a certain 'class' 
+with has_and_belongs_to_many.
 
 ```
-<my_thesis> <dc:creator> <my_creator_object>
-```
+module DogBiscuits
+  module AwardingInstitution
+    extend ActiveSupport::Concern
 
-```
-    module DogBiscuits
-        # DC.creator
-        module Creator
-            extend ActiveSupport::Concern
-            included do
-               has_and_belongs_to_many :creator_resource,
-                 predicate: ::RDF::Vocab::MARCRelator.cre,
-                 class_name: 'DogBiscuits::Agent'
-            end
-        end
+    included do
+      has_and_belongs_to_many :awarding_institution_resource,
+                              class_name: 'DogBiscuits::Organisation',
+                              predicate: ::RDF::Vocab::Bibframe.dissertationInstitution
     end
+  end
+end
+
 ```
 
-#### But how do we search for the creator if all we have is the id of the related creator objects?
+So we'd do:
 
-By indexing info about the creator into the solr document for the Work. Otherwise if a search for the creator name  wouldn't get any results.
+```
+organisation_object = Organisation.new
+thesis.awarding_institution_resource << organisation_object
+```
+
+and in fedora we'd get:
+
+```
+<thesis> <bf:dissertationInstitution> <organisation_object>
+```
+
+***But how do we search for the creator if all we have is the id of the related creator objects?***
+
+By indexing info about the organisation into the solr document for the Work. Otherwise if a search for the awarding instituion name  wouldn't get any results.
 
 Do this with a custom indexer, like the one shown below.
 
 Convention:
-* '_resource' for the name of the relationship to the object (eg. creator_resource)
-* '_value' for the name of the solr field for the 'preflabel' of the related object (eg.creator_value_tesim)
-* '_value_alt' for the variant names contained in the 'altlabel' field of the related object (eg. creator_value_alt_tesim)
+* '_resource' for the name of the relationship to the object (eg. awarding_institution_resource)
+* '_value' for the name of the solr field for the 'preflabel' of the related object (eg.awarding_institution_tesim)
+* '_value_alt' for the variant names contained in the 'altlabel' field of the related object (eg. awarding_institution_value_alt_tesim)
 
 ### Indexers
 
-To index any additional fields into solr, do this with a local indexer. For example, when we add a creator, by default we only add the id for the Agent object to solr, but for searching and display we want the 'preflabel' too.
+Additional fields can be indexed into solr with a custom indexer.
 
-To add an indexer, add this into the model:
+The patterns for custom indexers is as follows:
 
-```
-    # Index additional fields into solr
-    class ExamPaperIndexer < Hyrax::WorkIndexer
-        include DogBiscuits::IndexesExamPaper
-    end
-    
-    def self.indexer
-      ExamPaperIndexer
-    end
-```
-
-And then create a concern for the indexing behaviour (get_values_to_index is telling the IndexesCommon concern what to index, IndexesCommon does the indexing):
+* A common indexer has been created to deal with any HABM relations as described above:
 
 ```
 module DogBiscuits
-  module IndexesExamPaper
+  module IndexesCommon
+    extend ActiveSupport::Concern
+
+    attr_accessor :strings_to_index, :values_to_index
+
+    included do
+      def generate_solr_document
+        super.tap do |solr_doc|
+          solr_doc['values_tesim'] = []
+
+          # Index preflabel and altlabels into solr.
+          values_to_index.each do |v|
+            method = "#{v}_resource"
+            solr_doc["#{v}_value_alt_tesim"] = []
+            prefs = object.send(method).collect(&:preflabel)
+            solr_doc["#{v}_value_tesim"] = prefs # stored searchable
+            solr_doc["#{v}_value_sim"] = prefs # facetable
+
+            object.send(method).each do |a|
+              solr_doc["#{v}_value_alt_tesim"] += a.altlabel.to_a
+            end
+
+            # This field is used for upating usages when an authority changes or is destroyed.
+            solr_doc['values_tesim'] += object.send(method).collect(&:id)
+          end
+
+          strings_to_index.each do |v|
+            method = "#{v}_resource"
+            strings = object.send(method).collect(&:preflabel)
+            solr_doc["#{v}_value_tesim"] = strings # stored searchable
+            solr_doc["#{v}_value_sim"] = strings # facetable
+          end
+
+          # Add any additional local indexing for the including model.
+          do_local_indexing(solr_doc)
+        end
+      end
+    end
+  end
+end
+
+```
+
+* Each model then has it's own Indexer that includes IndexesCommon
+
+```
+module DogBiscuits
+  module IndexesThesis
     extend ActiveSupport::Concern
     include DogBiscuits::IndexesCommon
 
@@ -127,53 +195,27 @@ module DogBiscuits
       # Add all properties called *_resource to ensure the preflabel and altlabel of the related object
       #   are indexed in solr
       # Method must exist, but can return an empty array
-      def get_values_to_index
-        ['creator']
+      def values_to_index
+        ['creator', 'department', 'awarding_institution', 'advisor']
+      end
+
+      # Add any properties to ensure they are 'mixed in' with the *_values field in solr
+      # Method must exist, but can return an empty array
+      def strings_to_index
+        []
+      end
+
+      # Add any custom indexing into here. Method must exist, but can be empty.
+      def do_local_indexing(solr_doc)
+        solr_doc['contributor_value_tesim'] = object.advisor_resource.collect(&:preflabel)
+        solr_doc['contributor_value_sim'] = object.advisor_resource.collect(&:preflabel)
       end
     end
   end
 end
-```
-
-#### Example - Creator
-
-| property name in hydra app | predicate | has_and_belongs_to_many | default solr field | custom solr fields |
-| --- | --- | --- | --- | --- |
-| creator* | dc11.creator | false | creator_string_tesim; creator_string_si | creator_value_tesim; creator_value_sim ||
-| creator_resource | marc_relator.cre | true | creator_ssim (object id)| creator_value_tesim (related object preflabel); creator_value_ssim (ditto); creator_value_sim (ditto); creator_value_alt_tesim (related object altlabel); values_tesim (object id) |
-
-In solr, the default behaviour for has_and_belongs_to_many is to ignore the 'property' name (creator_resource) and use the predicate name (cre). If we want a creator property to house string values in addition to the HABM, then if we'd  'dc.creator' for the predicate, we would end up with a mixture of creator and creator_resource in the solr field for creator. The predicate name must be different to the property name (not the property predicate, this doesn't matter) ... hence using MARC Relator cre for creator instead of dc.creator. The same applies to publisher.
-
-### Callbacks
-Callbacks are a handy way of doing extra stuff. I have used 'before_save' a few times in the code. Caveat: I am not sure they always play nice with Hyrax in so far as I am not sure they are always called. An alternative is to do the same thing in the Hyrax Actor.
-
-### Validators
-
-It's possible to define validators which will ensure objects meet certain rules before they can be saved.
-
-How far we want to go with this, I'm not sure, but as an example there is one in place to validate that all 'authority' objects have a preflabel and everthing else has a title.
 
 ```
-    module DogBiscuits
-    # validates that there is a preflabel (authorities) or title (works etc.)
-        class HasLabelValidator < ActiveModel::Validator
- 
-            def validate(record)
-              if record.authority? and record.preflabel.nil?
-                record.errors[:preflabel] << 'You must provide a preflabel for authorities'
-              elsif record.title.empty?
-                record.errors[:title] << 'You must provide a title'
-              end
-            end
-        end
-    end
-```
 
-## Conventions
-
-* Use directories under models/ for works, authorities, collections and filesets
-* Metadata properties go in models/concerns/metadata/scheme_name/property_name.rb
-* All properties for a work are listed in models/concerns/metadata/add_metadata/add_workname_metadata.rb - this way the main work model only needs one metadata concern including
-* Indexers go in models/concerns/indexers/indexes_workname.rb
-* HABM relationships are called habm-name_resource
-* Solr fields for indexing the preflabel for a HABM object in the work's the solr_document are called habm-name_value
+* The values_to_index method should contain an array of any HABM fields to index, omitting the _resource part of the name.
+* The strings_to_index method should contain an array of any properties to be mixed into the _values solr field. For example, if there was a creator property with creator names in addition to creator HABM relations, both can be indexed into the creator_values_tesim solr field.
+* The do_local_indexing method can be used for any additional custom indexing, specific to the model.
