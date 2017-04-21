@@ -1,19 +1,23 @@
 # Overview
 
-- Models
-  - Authorities
-  - Collection
-  - FileSet
-  - Works
-- Concerns
-- Services
-- Vocabs
-- Validators
-- Generator
 
-## DogBiscuits models
+DogBiscuits :dog: :cookie: provides a set of re-usable components. The code makes heavy use of inheritance and mixins.
 
-There are four types of model in DogBiscuits:
+- [Models](#Models)
+  - [Authorities](#Authorities)
+  - [Collections](#Collections)
+  - [FileSets](#FileSets)
+  - [Works](#Works)
+- [Concerns](#Concerns)
+- [Vocabs](#Vocabs)
+- [Validators](#Validators)
+- [Services](#Services)
+- [Generators](#Generators)
+
+
+## Models
+
+A range of models for common object types are provided. Models are grouped into four types:
 
 * Authorities
 * Collections
@@ -22,29 +26,53 @@ There are four types of model in DogBiscuits:
 
 ### Authorities
 
-Authorities are our local authority lists, eg. for subjects, people, places etc. Authorities help describe Works, but they are not classed as works themselves (and so are not modelled as PCDM objects). All individual authority objects, be they people, concepts or whatever, must be contained within a concept scheme in order to pull out a list of them using QA.
+Authorities is intended for things which help describe Works, but that are are not classed as works themselves in the context of the repository (and so are not modelled as PCDM objects). 
 
-* All authorities inherit from authority class, which in turn inherits from ActiveFedora::Base
-* All agent classes (people, organisations) extend the Agent class, which in turn inherits from Authority.
-* Authorities MUST have a preflabel.
+Authorities are loosely conceived as anything where we need to store more information than can be done a single literal property on a Work.
+
+* All authorities inherit from Authority, which in turn inherits from ActiveFedora::Base
+* All agent classes (people, organisations) inherit from Agent class, which in turn inherits from Authority.
+* Authorities MUST have a rdfs:label; concepts MUST have a skos:preflabel.
+* Authorities MUST be contained within a ConceptScheme if they are to be used with Questioning Authority.
+
+Current authority models are:
+* Agents (People, Organisations, Groups)
+* Concepts
+* Concept Schemes
+* Projects
+
+***Note***: 'Authorities' may not be the right term.
 
 ### Works
 
-Works represent resources proper, ie. the real-world things we want to describe, such as a thesis, the work depicted by an image, a dataset etc.
+Works represent resources proper, ie. the resources we are managing in our repository and want to describe, such as a thesis, the work depicted by an image, a dataset etc.
 
-* Works MUST have a title.
+* All works from authority, which in turn inherits from ActiveFedora::Base
+* Works MUST have a title
+* Works include elements from Hyrax::WorkBehavior, in particular Hydra::Works::WorkBehavior, Hyrax::Noid and Hyrax::RequiredMetadata (soon to be CoreMetadata)
+
+Current work models are:
+* Dataset
+* Exam Paper
+* Journal Article
+* Package
+* Thesis
 
 ### FileSets
 
-A fileset is a container for files. A fileset contains one 'file under management' and may contain various derivatives of that file, such as a thumbnail, JP2 version or extracted OCR text. FileSets must be a member of a Work. We can add specialized relationships between a Work and a FileSet.
+There is only one FileSet class. This class does not stray far from Hyrax::FileSet and includes Hyrax::FileSetBehavior. FileSets must be a member of a Work. 
 
-See models/concerns/metadata/other/main_file.rb for an example of a specialized relationship being used to indicate which FileSet contains the 'main' file (eg. the thesis, rather than any ancillary files).
+It is included here to allow for addition of extra metadata (eg. content version for journal articles) and also for specialized relationships between a Work and a FileSet.
+
+See models/concerns/metadata_properties/dlib/main_file.rb for an example of a specialized relationship being used to indicate which FileSet contains the 'main' file (eg. the thesis, rather than any ancillary files).
 
 ### Collections
 
-Collections are collections of Works or other Collections. They cannot directly contain FileSets.
+Collections are collections of Works. They cannot directly contain FileSets. This class does not stray far from Hyrax::Collection and includes Hyrax::CollectionBehavior.
 
 * Collections MUST have a title.
+
+## Concerns
 
 ## Vocabs
 
@@ -59,7 +87,10 @@ ontology, only an XML schema.
 
 See Hydra metadata IG work on a Vocab Manager
 
+## Validators
+
 ## Services
 
 /app/services contains the code needed to support object-based questioning authority authorities.
 
+## Generators
