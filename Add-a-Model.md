@@ -15,12 +15,9 @@ Before writing any code, it's sensible to establish the requirements for the new
 
 I've created some templates in Google Docs to help with this:
 
-* [Common Data Model](https://docs.google.com/document/d/1AZjF3tlLr-cRgzMYseTVqTPDNb77ZHUFQNuqHd9YYdU/edit?usp=drive_web)
- - draft specification for the common metadata available to all works
-* [Journal Article](https://docs.google.com/document/d/1ddfN96a8lsy8mM-BLcJ-Cj7TOnnwI0gDBwCOUmmewgU/edit)
-- draft specification for Journal Articles
-* [Thesis/Dissertation](https://docs.google.com/document/d/15x6g9cm16IP0gcXDyxNjFb8egbeBeHLJ3yb2rob6Bm4/edit)
-- draft specification for Theses
+* [Common Data Model](https://docs.google.com/document/d/1AZjF3tlLr-cRgzMYseTVqTPDNb77ZHUFQNuqHd9YYdU/edit?usp=drive_web) - draft specification for the common metadata available to all works
+* [Journal Article](https://docs.google.com/document/d/1ddfN96a8lsy8mM-BLcJ-Cj7TOnnwI0gDBwCOUmmewgU/edit) - draft specification for Journal Articles
+* [Thesis/Dissertation](https://docs.google.com/document/d/15x6g9cm16IP0gcXDyxNjFb8egbeBeHLJ3yb2rob6Bm4/edit) - draft specification for Theses
 
 These templates attend to address these questions:
 
