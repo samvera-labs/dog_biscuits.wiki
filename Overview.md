@@ -1,6 +1,5 @@
 # Overview
 
-
 DogBiscuits :dog: :cookie: provides a set of re-usable components. The code makes heavy use of inheritance and mixins.
 
 - [Models](#Models)
@@ -13,6 +12,7 @@ DogBiscuits :dog: :cookie: provides a set of re-usable components. The code make
 - [Validators](#Validators)
 - [Services](#Services)
 - [Generators](#Generators)
+- [Rake Tasks](#Rake_Tasks)
 
 
 ## Models
@@ -26,7 +26,7 @@ A range of models for common object types are provided. Models are grouped into 
 
 ### Authorities
 
-Authorities is intended for things which help describe Works, but that are are not classed as works themselves in the context of the repository (and so are not modelled as PCDM objects). 
+Authorities are things which help describe Works, but that are are not classed as works themselves in the context of the repository (and so are not modelled as PCDM objects). 
 
 Authorities are loosely conceived as anything where we need to store more information than can be done a single literal property on a Work.
 
@@ -46,6 +46,8 @@ Current authority models are:
 ### Works
 
 Works represent resources proper, ie. the resources we are managing in our repository and want to describe, such as a thesis, the work depicted by an image, a dataset etc.
+
+Works adhere to [PCDM](https://github.com/duraspace/pcdm) and the [PCDM works extension](https://github.com/duraspace/pcdm/blob/master/pcdm-ext/works.rdf) as implimented by [Hydra::Works](https://github.com/projecthydra/hydra-works).
 
 * All works from authority, which in turn inherits from ActiveFedora::Base
 * Works MUST have a title
@@ -74,23 +76,70 @@ Collections are collections of Works. They cannot directly contain FileSets. Thi
 
 ## Concerns
 
+The Models are built-up of concerns like Lego. 
+
+The Concerns folder is structured for human navigation, like so:
+
+* concerns/behaviours - validation and behaviours
+* concerns/indexers - custom indexing rules
+* concerns/metadata_groups - groups of concerns or properties
+* concerns/metadata_properties contains individual properties organised into directories by scheme name (eg. dc)
+
+As a general rule:
+* if a metadata property is useful across multiple models, it will have it's own concern file (eg. metadata_properties/premis/has_restriction)
+* if a property is specific to a single model (and its children) it will be specified on the model itself or in a metadata_groupings concern
+
 ## Vocabs
 
-Each property defined in our models needs to come from a vocab. There are three ways to do this:
+Each property defined in the models needs to come from a vocab. There are three ways to do this:
 
-* Terms from existing ontologies that are already supported in RDF::Vocab, eg. ::RDF::Vocab::FOAF.name
-* Pass the URI for the term, eg. ::RDF::URI.new('http://purl.org/spar/fabio/ExaminationPaper')
-* Define our own RDF vocabularies, eg. DogBiscuits::Vocab::Uketd.qualificationLevel or DogBiscuits::Vocab::Generic.formerIdentifier - see lib/DogBiscuits/vocab
+* Terms from existing ontologies that are already supported in RDF::Vocab, eg. ::RDF::Vocab::FOAF.name ***PREFERRED***
+* Terms from existing ontologies that are not supported in RDF:Vocab, eg. ::RDF::URI.new('http://purl.org/spar/fabio/ExaminationPaper')
+* Terms from locally defined ontologies, eg. DogBiscuits::Vocab::Uketd.qualificationLevel
 
-The aim is always to use existing properties/predicates wherever possible. Defining our own terms is only used when we can't find a property elsewhere. nb. I defined UKETD locally as it hasn't got an RDF
-ontology, only an XML schema.
+The aim is always to use existing properties/predicates wherever possible but some Vocabs have been defined locally. 
 
-See Hydra metadata IG work on a Vocab Manager
+***Note:*** New properties should be reviewd for includsion in the Hydra Vocab Manager.
 
 ## Validators
 
+Validators are called before an object is saved. Use of validators have been kept to a minimum, but could be extended. Four currently exist:
+
+* validate labels so ensure works have a title and authorities have an rdfs label
+* validate concept_schemes to ensure they only contain authorities
+* validate concepts to ensure that a see_also cannot be added if it is already a narrower/broader
+* validate place to ensure it has a place_name
+
 ## Services
 
-/app/services contains the code needed to support object-based questioning authority authorities.
+Services contains the code needed to support object-based questioning authority authorities.
+
+Terms contains a class for each authority list we want. Currently, these are:
+
+* People
+* Groups
+* Organisations
+* Departments
+* Subjects
+* Projects
+* Places
+
+The generators use these services to drop the correct configurations and code into place in the calling application. The naming convention here is significant.
+
+TermsService contains all of the code needed to use questioning_authority with the terms lists. This code uses solr to retrieve terms.
 
 ## Generators
+
+There is currently a single generator for DogBiscuits :dog: :cookie:.
+
+The generator does the following things in the calling application:
+
+* sets up all of the terms lists from the Terms Service above
+    * adds the correct classes into place
+    * creates a config yml file to contain the ids for each terms list (concept scheme)
+    * adds an initializer to load the classes and yml file
+    * TODO runs a rake task to find/create the terms lists (concept scheme) objects and update the yml file with the ids
+
+## Rake Tasks
+
+TODO
