@@ -90,6 +90,9 @@ As a general rule:
 * if a metadata property is useful across multiple models, it will have it's own concern file (eg. metadata_properties/premis/has_restriction)
 * if a property is specific to a single model (and its children) it will be specified on the model itself or in a metadata_groupings concern
 
+***Note***: In some cases, a number of properties might be togther in a single concern. This might be confusing and it may 
+be better to separate them out especially in cases where the predicates come frm different schemes (cf. creator, keyword_subject)
+
 ## Callbacks
 
 Callbacks are a handy way of doing extra stuff before the record is saved (and at other times). For authorities, callbacks are used to construct a label from name parts for Places, People, Groups and Organisations. They are also used to ensure that the rdfs:label and skos:preflabel are the same.
