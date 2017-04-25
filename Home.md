@@ -12,12 +12,7 @@ How to:
 
 * [Add a Model](Add-a-Model)
 * [Add an Authority](Add-an-Authority)
-
-To make use of DogBiscuits :dog: :cookie: in a Hyrax application, there is quite a lot of manual work to do currently 
-(although a generator is planned). 
-Using DogBiscuits :dog: :cookie: in a Hyrax application (a rough guide).
-
-* [The Making of a Journal Article](https://github.com/ULCC/dart_hyrax/wiki/The-Making-of-a-Journal-Article)
+* [Use DogBiscuits in a Hyrax Application](Use-with-Hyrax)
 
 ## Next Steps
 
