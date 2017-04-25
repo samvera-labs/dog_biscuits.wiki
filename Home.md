@@ -20,5 +20,5 @@ How to:
 * Extend the code and generator with js, inputs, fields and renderers (issue #6)
 * Create a 'Work' generator to augment the Hyrax Work generator with DogBiscuits code (issue #7)
 
-DogBiscuits :dog: :cookie: is inspired by my dogs (Matilda B. Scruff and Scrabble F. Scruff) and their love of biscuits. 
+DogBiscuits is inspired by my dogs :dog: :dog: (Matilda B. Scruff and Scrabble F. Scruff) and their love of biscuits :cookie: :cookie: . 
 It needs a better name.
