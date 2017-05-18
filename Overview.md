@@ -143,10 +143,10 @@ There is currently a single generator for DogBiscuits :dog: :cookie:.
 The generator does the following things in the calling application:
 
 * sets up all of the terms lists from the Terms Service above
-    * adds the correct classes into place
-    * creates a config yml file to contain the ids for each terms list (concept scheme)
-    * adds an initializer to load the classes and yml file
-    * TODO runs a rake task to find/create the terms lists (concept scheme) objects and update the yml file with the ids
+* adds the correct classes into place
+* creates a config yml file to contain the ids for each terms list (concept scheme)
+* adds an initializer to load the classes and yml file
+* TODO run a rake task to find/create the terms lists (concept scheme) objects and update the yml file with the ids
 
 ## Rake Tasks
 
