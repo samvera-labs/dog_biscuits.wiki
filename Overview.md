@@ -50,7 +50,7 @@ Works represent resources proper, ie. the resources we are managing in our repos
 
 Works adhere to [PCDM](https://github.com/duraspace/pcdm) and the [PCDM works extension](https://github.com/duraspace/pcdm/blob/master/pcdm-ext/works.rdf) as implimented by [Hydra::Works](https://github.com/projecthydra/hydra-works).
 
-* All works from authority, which in turn inherits from ActiveFedora::Base
+* All works inherit from Work, which in turn inherits from ActiveFedora::Base
 * Works MUST have a title
 * Works include elements from Hyrax::WorkBehavior, in particular Hydra::Works::WorkBehavior, Hyrax::Noid and Hyrax::RequiredMetadata (soon to be CoreMetadata)
 
