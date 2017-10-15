@@ -4,6 +4,11 @@ To make use of DogBiscuits  :dog: :cookie: models in a Hyrax application there i
 
 DogBiscuits has generators to make this easier.
 
+1. [Generating Works in DogBiscuits](#Generating_Works_in_DogBiscuits)
+    1. Configuration (#Configuration)
+2. [Adding New Local Properties](#Adding_New_Local_Properties)
+3. [What Not To Do](#What_Not_To_Do)
+
 ## Generating Works in DogBiscuits
 
 Make sure you already run the DogBiscuits Install Generator (`rails generate dog_biscuits:install`). 
