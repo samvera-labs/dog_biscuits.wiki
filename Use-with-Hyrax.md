@@ -7,10 +7,10 @@ DogBiscuits has generators to make this easier.
 _**Note:**_ The Hyrax Knowledge Base has excellent documentation on adding works and customizing metadata: [How do I customize metadata?](http://samvera.github.io/customize-metadata-generate-work-type.html). The DogBiscuits generators are taking on a lot of the work described in those pages, but the guide is an excellent way of understanding all of the moving parts.
 
 1. Generating Works in DogBiscuits
-  1. Configuration
-2. Adding New Local Properties
-3. What Not To Do
-4. The Generators And What They Do
+2. Configuration
+3. Adding New Local Properties
+4. What Not To Do
+5. The Generators And What They Do
 
 ## Generating Works in DogBiscuits
 
@@ -69,6 +69,17 @@ _**Note:**_ When configuring properties, you cannot add properties that are not 
 **Replace all properties show in search results with a new set**
 ```
   config.index_properties = [:chosen_property_1, :chosen_property_2]  
+```
+
+**Change the list of fields to display as 'singular' in the form**
+ie. where only a single value can be entered
+```  
+  config.singular_properties += [:property_to_make_singular]
+  config.singular_properties -= [:property_to_stop_being_singular]
+```
+**Replace all singular properties with a new set**
+```
+  config.singular_propertie = [:chosen_property_1, :chosen_property_2]  
 ```
 
 **Change information associated with an existing property_mapping**
@@ -208,8 +219,9 @@ This generator makes the following changes to your application:
 1. Adds a dog_biscuits initializer in config/initializers/dog_biscuits.rb.
 2. Adds a dog_biscuits yml configuration file in config/dog_biscuits.yml.
 3. Includes DogBiscuits::ExtendedSolrDocument in the SolrDocument
-4. Runs the authorities, edit_fields_and_inputs and schema_org generators
-5. Adds two view files as a temporary fix.
+4. Runs the authorities and schema_org generators
+5. Adds the LocalFormMetadataService
+6. Adds two view files as a temporary fix.
 
 Run with:
 * rails generate dog_biscuits:install
