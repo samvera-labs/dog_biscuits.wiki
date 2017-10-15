@@ -86,21 +86,50 @@ ie. where only a single value can be entered
 ```
   config.property_mappings[:my_changed_property] =
     {
-      # REQUIRED only if the property will appear in search results; a string formatted as per the example shown
       index: "('my_changed_property', :stored_searchable)",
-      # OPTIONAL label for use in the form, show page, search results and facet
       label: 'My Property Label',
-      # OPTIONAL help_text for use in the form
       help_text: 'Use this to describe something or other',
-      # OPTIONAL reference to a renderer used to format the display of the text in the show page
-      # here `app/renderers/my_changed_property_attribute_renderer.rb` must exist
       render_as: 'my_changed_property',
-      # OPTIONAL reference to a helper method used to format the display of the text in the search results
-      # here the `my_changed_property_helper` method must exist in app/helpers, eg. in hyrax_helper.rb
       helper_method: 'my_new_property_helper',
-      # OPTIONAL mapping to a schema.org property to be used in embedded metadata
       schema_org: {
         property: 'contributor' # the closest property match in schema.org is contributor
+      }
+    }
+```
+
+_**About property_mappings**_: a hash containing a key for each property in DogBiscuits. This part of the configuration gives us local control over various things without needing to edit multiple files. It is used to create or update the following:
+
+* catalog_controller - labels, helper_methods other setup for the search index and facets
+* locales - labels and help text for use in the search, facets, form and show pages
+* schema_org - mappings to schema_org properties for embedded page metadata
+* attribute_rows - labels and renderers for the show page
+
+The following example shows how each property_mapping should be constructed. 
+
+```
+  config.property_mappings[:my_changed_property] =
+    {
+      # REQUIRED (if the property will appear in search results): a string formatted as per the example shown
+      index: "('my_changed_property', :stored_searchable)",
+      
+      # OPTIONAL: label for use in the form, show page, search results and facet
+      label: 'My Property Label', 
+
+      # OPTIONAL: help_text for use in the form
+      help_text: 'Use this to describe something or other',
+      
+      # OPTIONAL: reference to a renderer used to format the display of the text in the show page
+      # in this eg. `app/renderers/my_changed_property_attribute_renderer.rb` must exist
+      render_as: 'my_changed_property',
+      
+      # OPTIONAL reference to a helper method used to format the display of the text in the search results
+      # in this eg. the `my_changed_property_helper` method must exist in app/helpers, eg. in hyrax_helper.rb
+      helper_method: 'my_new_property_helper',
+      
+      # OPTIONAL mapping to a schema.org property to be used in embedded metadata
+      schema_org: {
+        # in this eg. we have decided that the closest property match in schema.org is contributor
+        property: 'contributor' 
       }
     }
 ```
