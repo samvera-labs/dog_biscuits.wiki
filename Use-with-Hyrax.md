@@ -4,10 +4,10 @@ To make use of DogBiscuits  :dog: :cookie: models in a Hyrax application there i
 
 DogBiscuits has generators to make this easier.
 
-1. [Generating Works in DogBiscuits](#Generating_Works_in_DogBiscuits)
-    1. [Configuration](#Configuration)
-2. [Adding New Local Properties](#Adding_New_Local_Properties)
-3. [What Not To Do](#What_Not_To_Do)
+1. [Generating Works in DogBiscuits](Use_with_Hyrax#Generating_Works_in_DogBiscuits)
+    1. [Configuration](Use_with_Hyrax#Configuration)
+2. [Adding New Local Properties](Use_with_Hyrax#Adding_New_Local_Properties)
+3. [What Not To Do](Use_with_Hyrax#What_Not_To_Do)
 
 ## Generating Works in DogBiscuits
 
