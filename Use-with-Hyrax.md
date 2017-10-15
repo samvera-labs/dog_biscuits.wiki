@@ -79,7 +79,7 @@ ie. where only a single value can be entered
 ```
 **Replace all singular properties with a new set**
 ```
-  config.singular_propertie = [:chosen_property_1, :chosen_property_2]  
+  config.singular_properties = [:chosen_property_1, :chosen_property_2]  
 ```
 
 **Change information associated with an existing property_mapping**
