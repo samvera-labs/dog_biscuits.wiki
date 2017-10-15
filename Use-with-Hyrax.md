@@ -11,7 +11,14 @@ You should have already run the DogBiscuits Install Generator.
 Add your chosen DogBiscuits works to your Hyrax application like so:
 
 1. (Recommended) Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) with your own preferences. See the 'Configuration' section, below for more details.
-2.  Run the Work Generator for each DogBiscuits Work you want in the application or run the Generate All for the models you have configured in step (1)
+2.  Run the Work Generator for each DogBiscuits Work you want in the application. 
+Alternatively, if you have configured `selected_models` in step (1) run the Generate All generator.
+
+```
+rails generate dog_biscuits:work Work
+OR
+rails generate dog_biscuits:generate_all
+```
 
 Don't worry if you've gone straight to step (2), or want to make configuration changes later. You can re-run the work generator or generate_all generator any time. If you've customised the model and indexer, there is a --skip_model option to ensure the generator doesn't overwrite those changes.
 
@@ -184,14 +191,22 @@ This generator makes the following changes to your application:
 Run with:
 * rails generate dog_biscuits:install
 
-### Regenerate All Generator
+### Generate All Generator
 
 This generator makes the following changes to your application:
 
-1. Runs the catalog_controller generator
-2. Runs the attribute_rows generator
-3. Runs the locales generator
-4. Runs the schema_org generator
+1. Runs the work generator for selected models configured in `onfig/initializers/dog_biscuits.rb`
+2. Runs the catalog_controller generator
+3. Runs the attribute_rows generator
+4. Runs the locales generator
+5. Runs the schema_org generator
+
+```
+Run:
+rails generate dog_biscuits:generate_all
+Don't overwrite the models and indexers:
+rails generate dog_biscuits:generate_all --skip_model
+```
 
 ### Authority Generator:
 
