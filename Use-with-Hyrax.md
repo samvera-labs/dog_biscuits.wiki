@@ -17,27 +17,44 @@ Don't worry if you've gone straight to step (2), or want to make configuration c
 
 ### Configuration
 
-You will likely want to do some custom configuration, such as choose the properties that appear on the form and show pages, or change the facets and search results. DogBiscuits supports this through generators too.
+You will likely want to do some custom configuration, such as choose the properties that appear on the form and show pages, or change the facets and search results. DogBiscuits supports this through generators.
 
-Configuration happens in `config/initializers/dog_biscuits.rb` 
+Configuration happens in `config/initializers/dog_biscuits.rb` and there are two kinds of things to configure. Global configurations apply across all works, and work-specific configurations apply only to given works.
 
-Global configuration applies to all models
+_**Note:**_ When configuring properties, you cannot add properties that are not available in dog_biscuits. You can only do this by following the 'add new local properties' instructions below.
 
+#### Global configuration
+
+Select the models you want to use in your application - see the comments in the file for available models
 ```  
-  # add or remove a facet 
+  config.selected_models = ['ConferenceItem']
+```
+
+**Add to or remove facets **
+  
+```
   config.facet_properties += [:property_to_add]
   config.facet_properties -= [:property_to_remove]
-  # replace all facets
-  config.facet_properties = [:chosen_property_1, :chosen_property_2]
+```
 
-  # add to or remove from search results 
+**Replace all facets with a new set**
+```
+  config.facet_properties = [:chosen_property_1, :chosen_property_2]
+```
+
+**Add to or remove from search results view**
+```
   config.index_properties += [:property_to_add]
   config.index_properties -= [:property_to_remove]
-  # replace all search results
-  config.index_properties = [:chosen_property_1, :chosen_property_2]  
+```
 
-  # all properties are listed in property_mappings
-  # to change information associated with an existing property_mapping
+**Replace all properties show in search results with a new set**
+```
+  config.index_properties = [:chosen_property_1, :chosen_property_2]  
+```
+
+**Change information associated with an existing property_mapping**
+```
   config.property_mappings[:my_changed_property] =
     {
       # REQUIRED only if the property will appear in search results; a string formatted as per the example shown
