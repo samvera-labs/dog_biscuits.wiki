@@ -31,6 +31,7 @@ Select the models you want to use in your application - see the comments in the 
 ```
 
 **Add to or remove facets ** 
+
 ```
   config.facet_properties += [:property_to_add]
   config.facet_properties -= [:property_to_remove]
