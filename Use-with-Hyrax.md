@@ -1,7 +1,28 @@
 # Using DogBiscuits in a Hyrax Application
 
-To make use of DogBiscuits  :dog: :cookie: models in a Hyrax application there are a number of rails generators for dog_biscuits available.
+To make use of DogBiscuits  :dog: :cookie: models in a Hyrax application there is a lot of manual work to do, adding the new models, forms, presenters, views and so on.
 
+You should have already run the DogBiscuits Install Generator. 
+
+There are a number of other generators for DogBiscuits that will setup the Hyrax application for you. This means that a Hyrax application can be set-up to use DogBiscuits works like so:
+
+* (Recommended) Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) to add your choices and customisations
+* Run the Work Generator for each DogBiscuits Work you want in the application
+
+You will likely want to do some custom configuration, such as choose the properties that appear on the form and show pages, or change the facets and search results. DogBiscuits supports this through generators too.
+
+In simple terms, doing your own customization (without new local properties) requires only the following:
+
+* Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) to add your customisations
+* Run (or re-run) the Work Generator or run the Generate All Generator to re-generate across all models
+
+Adding new local properties requires a few steps (although fewer than doing this manually!):
+
+* Add the new local property into the Model
+* Optionally add any custom indexing into the Indexer
+* Add the new property into the SolrDocument
+* Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`)
+* Run the Work Generator (with --skip_model to leave local changes to the model and indexer in place)
 
 #########
 THIS IS FROM THE USAGE, TO TIDY UP
