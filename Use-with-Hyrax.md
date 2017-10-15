@@ -2,7 +2,7 @@
 
 To make use of DogBiscuits  :dog: :cookie: models in a Hyrax application there is still a lot of manual work to do, adding the new models, forms, presenters, views and so on.
 
-DogBiscuits has generators to make this easier.
+DogBiscuits has generators to make this easier. The Hyrax Knowledge Base has excellent documentation on adding works and customizing metadata: [How do I customize metadata?](http://samvera.github.io/customize-metadata-generate-work-type.html). The DogBiscuits generators or taking on a lot of the work described in those pages, but the guide is an excellent way of understanding all of the moving parts.
 
 1. Generating Works in DogBiscuits
   1. Configuration
@@ -30,7 +30,7 @@ Don't worry if you've gone straight to step (2), or want to make configuration c
 
 _Do I have to run the Hyrax work generator?_ No. The DogBiscuits work generator runs the Hyrax work generator for you. If you've already done it, that's fine too.
 
-### Configuration
+## Configuration
 
 You will likely want to do some custom configuration, such as choose the properties that appear on the form and show pages, or change the facets and search results. DogBiscuits supports this through generators.
 
@@ -40,7 +40,7 @@ Configuration happens in `config/initializers/dog_biscuits.rb` and there are two
 
 _**Note:**_ When configuring properties, you cannot add properties that are not available in dog_biscuits. You can only do this by following the 'add new local properties' instructions below.
 
-#### Global configuration
+### Global configuration
 
 **Set the models you want to use in your application**
 ```  
@@ -92,7 +92,7 @@ _**Note:**_ When configuring properties, you cannot add properties that are not 
     }
 ```
 
-#### Work-specific configuration 
+### Work-specific configuration 
 These configurations only apply to one Work type (using ConferenceItem as an example):
 
 **Change the properties used in the form and show page**
@@ -184,8 +184,7 @@ The generator can be re-run without overwriting the model and indexer files usin
 
 This will update the form, presenter, catalog_controller, attribute_rows and locales with the new property.
 
-
-### What Not To Do
+## What Not To Do
 
 If you want to manage your works with DogBiscuits, don't manually edit:
 
