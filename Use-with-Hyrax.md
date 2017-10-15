@@ -2,7 +2,9 @@
 
 To make use of DogBiscuits  :dog: :cookie: models in a Hyrax application there is still a lot of manual work to do, adding the new models, forms, presenters, views and so on.
 
-DogBiscuits has generators to make this easier. The Hyrax Knowledge Base has excellent documentation on adding works and customizing metadata: [How do I customize metadata?](http://samvera.github.io/customize-metadata-generate-work-type.html). The DogBiscuits generators or taking on a lot of the work described in those pages, but the guide is an excellent way of understanding all of the moving parts.
+DogBiscuits has generators to make this easier. 
+
+_**Note:**_ The Hyrax Knowledge Base has excellent documentation on adding works and customizing metadata: [How do I customize metadata?](http://samvera.github.io/customize-metadata-generate-work-type.html). The DogBiscuits generators are taking on a lot of the work described in those pages, but the guide is an excellent way of understanding all of the moving parts.
 
 1. Generating Works in DogBiscuits
   1. Configuration
