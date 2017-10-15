@@ -1,8 +1,8 @@
 # Using DogBiscuits in a Hyrax Application
 
-To make use of DogBiscuits  :dog: :cookie: models in a Hyrax application there is a lot of manual work to do, adding the new models, forms, presenters, views and so on.
+To make use of DogBiscuits  :dog: :cookie: models in a Hyrax application there is still a lot of manual work to do, adding the new models, forms, presenters, views and so on.
 
-Fear not, DogBiscuits has generators to make this easier.
+DogBiscuits has generators to make this easier.
 
 ## Generating Works in DogBiscuits
 
