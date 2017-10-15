@@ -6,15 +6,14 @@ You should have already run the DogBiscuits Install Generator.
 
 There are a number of other generators for DogBiscuits that will setup the Hyrax application for you. This means that a Hyrax application can be set-up to use DogBiscuits works like so:
 
-* (Recommended) Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) to add your choices and customisations
-* Run the Work Generator for each DogBiscuits Work you want in the application
+1. (Recommended) Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) to add your choices and customisations
+2.  Run the Work Generator for each DogBiscuits Work you want in the application or run the Generate All for the models you have configured in step (1)
+
+Don't worry if you've gone straight to step (2), or want to make configuration changes later. You can re-run the work generator or generate all generator any time. If you've customised the model and indexer, there is a --skip_model option to ensure the generator doesn't overwrite those changes.
+
+Customisations
 
 You will likely want to do some custom configuration, such as choose the properties that appear on the form and show pages, or change the facets and search results. DogBiscuits supports this through generators too.
-
-In simple terms, doing your own customization (without new local properties) requires only the following:
-
-* Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) to add your customisations
-* Run (or re-run) the Work Generator or run the Generate All Generator to re-generate across all models
 
 Adding new local properties requires a few steps (although fewer than doing this manually!):
 
