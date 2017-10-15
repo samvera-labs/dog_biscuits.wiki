@@ -6,7 +6,7 @@ DogBiscuits has generators to make this easier.
 
 ## Generating Works in DogBiscuits
 
-You should have already run the DogBiscuits Install Generator. 
+Make sure you already run the DogBiscuits Install Generator (`rails generate dog_biscuits:install`). 
 
 Add your chosen DogBiscuits works to your Hyrax application like so:
 
@@ -20,19 +20,23 @@ OR
 rails generate dog_biscuits:generate_all
 ```
 
-Don't worry if you've gone straight to step (2), or want to make configuration changes later. You can re-run the work generator or generate_all generator any time. If you've customised the model and indexer, there is a --skip_model option to ensure the generator doesn't overwrite those changes.
+Don't worry if you've gone straight to step (2), or want to make configuration changes later. You can re-run the work generator or generate_all generator any time. If you've customised the model and indexer, eg. with local properties, there is a --skip_model option to ensure the generator doesn't overwrite those changes.
+
+_Do I have to run the Hyrax work generator?_ No. The DogBiscuits work generator runs the Hyrax work generator for you. If you've already done it, that's fine too.
 
 ### Configuration
 
 You will likely want to do some custom configuration, such as choose the properties that appear on the form and show pages, or change the facets and search results. DogBiscuits supports this through generators.
 
-Configuration happens in `config/initializers/dog_biscuits.rb` and there are two kinds of things to configure. Global configurations apply across all works, and work-specific configurations apply only to given works.
+Configuration happens in `config/initializers/dog_biscuits.rb` and there are two kinds of things to configure: 
+* global configurations that apply across the application
+* work-specific configurations apply only to given works
 
 _**Note:**_ When configuring properties, you cannot add properties that are not available in dog_biscuits. You can only do this by following the 'add new local properties' instructions below.
 
 #### Global configuration
 
-Select the models you want to use in your application - see the comments in the file for available models
+**Set the models you want to use in your application**
 ```  
   config.selected_models = ['ConferenceItem']
 ```
@@ -82,19 +86,28 @@ Select the models you want to use in your application - see the comments in the 
     }
 ```
 
-Work-specific configuration only applies to one Work type (using ConferenceItem as an example):
+#### Work-specific configuration 
+These configurations only apply to one Work type (using ConferenceItem as an example):
 
+**Change the properties used in the form and show page**
 ```
-  # select and order the properties used in the form and show page
+  # replace all of them - use this if you want to re-order them
   config.conference_item_properties = [:chosen_property_1, :chosen_property_2]
-  
-  # add more required properties
+  # remove some
+  config.conference_item_properties -= [:chosen_property_1, :chosen_property_2]
+```  
+
+**Add to or remove required properties**
+```  
   config.conference_item_properties_required += [:property_to_add]
-  # replace required properties
+  config.conference_item_properties_required += [:property_to_remove]
+```
+**Replace required properties**
+```
   config.conference_item_properties_required = [:chosen_property_1, :chosen_property_2]
 ```
 
-Making changes post-generation:
+_**Note:**_ Making changes post-generation:
     
 If you have already generated the Work, you can re-run the generator with the --force or -f flag to update the existing files. This may be useful, for example:
 * where you wish to locally remove, or configure the order of properties in the form
@@ -133,14 +146,17 @@ In `config/initializers/dog_biscuits.rb`:
 ```
   # add to the work properties (required)
   config.conference_item_properties += [:property_to_add]
+  
   # make it a required field (optional)
-  config.conference_item_properties_required += [:property_to_add]
+  config.facet_properties += [:property_to_facet]
 
   # add to the facets (optional)
+  config.conference_item_properties_required += [:property_to_index]
 
   # add to the search results (optional)
+  config.index_properties += [:property_to_add]
 
-  # add a property mapping (recommended)
+  # add a property mapping (optional; required if adding the property to config.index_properties)
   config.property_mappings[:my_new_property] =
     {
       index: "('my_new_property', :stored_searchable)",
