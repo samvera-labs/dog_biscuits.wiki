@@ -2,26 +2,46 @@
 
 To make use of DogBiscuits  :dog: :cookie: models in a Hyrax application there is a lot of manual work to do, adding the new models, forms, presenters, views and so on.
 
+Fear not, DogBiscuits has generators to make this easier.
+
+## Generating Works in DogBiscuits
+
 You should have already run the DogBiscuits Install Generator. 
 
-There are a number of other generators for DogBiscuits that will setup the Hyrax application for you. This means that a Hyrax application can be set-up to use DogBiscuits works like so:
+The Hyrax application can be set-up with your chosen DogBiscuits works like so:
 
-1. (Recommended) Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) to add your choices and customisations
+1. (Recommended) Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) to add your choices and customisations. See the 'Configuration' section, below for more details.
 2.  Run the Work Generator for each DogBiscuits Work you want in the application or run the Generate All for the models you have configured in step (1)
 
-Don't worry if you've gone straight to step (2), or want to make configuration changes later. You can re-run the work generator or generate all generator any time. If you've customised the model and indexer, there is a --skip_model option to ensure the generator doesn't overwrite those changes.
+Don't worry if you've gone straight to step (2), or want to make configuration changes later. You can re-run the work generator or generate_all generator any time. If you've customised the model and indexer, there is a --skip_model option to ensure the generator doesn't overwrite those changes.
 
-Customisations
+### Configuration
 
 You will likely want to do some custom configuration, such as choose the properties that appear on the form and show pages, or change the facets and search results. DogBiscuits supports this through generators too.
 
-Adding new local properties requires a few steps (although fewer than doing this manually!):
+### Adding New Local Properties
+
+ requires a few steps (although fewer than doing this manually!):
 
 * Add the new local property into the Model
 * Optionally add any custom indexing into the Indexer
 * Add the new property into the SolrDocument
 * Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`)
 * Run the Work Generator (with --skip_model to leave local changes to the model and indexer in place)
+
+### What Not To Do
+
+If you want to manage your works with DogBiscuits, don't manually edit:
+
+* catalog_controller.rb
+* presenters
+* forms
+* _attribute_rows.html.erb
+* locales
+* schema_org.yml
+
+If you do, you won't be able to use the generators without overwriting your local changes.
+
 
 #########
 THIS IS FROM THE USAGE, TO TIDY UP
