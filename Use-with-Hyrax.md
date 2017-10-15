@@ -19,23 +19,75 @@ Don't worry if you've gone straight to step (2), or want to make configuration c
 
 You will likely want to do some custom configuration, such as choose the properties that appear on the form and show pages, or change the facets and search results. DogBiscuits supports this through generators too.
 
-Configuration happens in `config/initializers/dog_biscuits.rb`
+Configuration happens in `config/initializers/dog_biscuits.rb` 
 
+Global configuration applies to all models
 
+```  
+  # add or remove a facet 
+  config.facet_properties += [:property_to_add]
+  config.facet_properties -= [:property_to_remove]
+  # replace all facets
+  config.facet_properties = [:chosen_property_1, :chosen_property_2]
+
+  # add to or remove from search results 
+  config.index_properties += [:property_to_add]
+  config.index_properties -= [:property_to_remove]
+  # replace all search results
+  config.index_properties = [:chosen_property_1, :chosen_property_2]  
+
+  # all properties are listed in property_mappings
+  # to change information associated with an existing property_mapping
+  config.property_mappings[:my_changed_property] =
+    {
+      # REQUIRED only if the property will appear in search results; a string formatted as per the example shown
+      index: "('my_changed_property', :stored_searchable)",
+      # OPTIONAL label for use in the form, show page, search results and facet
+      label: 'My Property Label',
+      # OPTIONAL help_text for use in the form
+      help_text: 'Use this to describe something or other',
+      # OPTIONAL reference to a renderer used to format the display of the text in the show page
+      # here `app/renderers/my_changed_property_attribute_renderer.rb` must exist
+      render_as: 'my_changed_property',
+      # OPTIONAL reference to a helper method used to format the display of the text in the search results
+      # here the `my_changed_property_helper` method must exist in app/helpers, eg. in hyrax_helper.rb
+      helper_method: 'my_new_property_helper',
+      # OPTIONAL mapping to a schema.org property to be used in embedded metadata
+      schema_org: {
+        property: 'contributor' # the closest property match in schema.org is contributor
+      }
+    }
+```
+
+Work-specific configuration only applies to one Work type (using ConferenceItem as an example):
+
+```
+  # select and order the properties used in the form and show page
+  config.conference_item_properties = [:chosen_property_1, :chosen_property_2]
+  
+  # add more required properties
+  config.conference_item_properties_required += [:property_to_add]
+  # replace required properties
+  config.conference_item_properties_required = [:chosen_property_1, :chosen_property_2]
+```
 
 Making changes post-generation:
     
-You can re-run the generator with the --force or -f flag to update the existing files.
-This may be useful, for example:
+If you have already generated the Work, you can re-run the generator with the --force or -f flag to update the existing files. This may be useful, for example:
 * where you wish to locally remove, or configure the order of properties in the form
 * where you wish to add a local renderer or change a label in the property_mappings config
 
-Adding local properties
-* Add the local property into the model (in `app/models/`)
-* Add an attribute into the solr_document (`app/models/solr_document.rb`)
-* Add the property to the config (`config/initializers/dog_biscuits.rb`)
+### Adding New Local Properties
 
-For example, to confugure a new property for ConferenceItem
+Requires a few steps (although fewer than doing this manually!):
+
+* Add the local property into the Model (in `app/models/`)
+* Optionally add any custom indexing into the Indexer
+* Add the property into the SolrDocument (`app/models/solr_document.rb`)
+* Add the property to the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`)
+* Run the Work Generator (with --skip_model to leave local changes to the model and indexer in place)
+
+For example, to add a property called 'my_new_property' to ConferenceItem
 
 In `app/models/conference_item.rb`
 
@@ -56,55 +108,37 @@ In `app/models/solr_document.rb`
 In `config/initializers/dog_biscuits.rb`:
 
 ```
-  # properties list
-  config.conference_item_properties += [:my_new_property]
-  # required properties list
+  # add to the work properties (required)
+  config.conference_item_properties += [:property_to_add]
+  # make it a required field (optional)
+  config.conference_item_properties_required += [:property_to_add]
 
-  config.conference_item_properties_required += [:my_new_property]
+  # add to the facets (optional)
 
-  # make it a facet
-  config.facet_properties += [:my_new_property]
+  # add to the search results (optional)
 
-  # show in search results
-  config.index_properties += [:my_new_property]
-  
-  # property_mappings
+  # add a property mapping (recommended)
   config.property_mappings[:my_new_property] =
     {
-      # REQUIRED only if the property will appear in search results; a string formatted as per the example shown
       index: "('my_new_property', :stored_searchable)",
-      # OPTIONAL label for use in the form, show page, search results and facet
-      label: 'My New Property',
-      # OPTIONAL help_text for use in the form
-      help_text: 'Use this to describe new properties',
-      # OPTIONAL reference to a renderer used to format the display of the text in the show page
-      # here app/renderers/new_property_attribute_renderer.rb must exist
+      label: 'My Property Label',
+      help_text: 'Use this to describe something or other',
+      # app/renderers/my_new_property_attribute_renderer.rb` must exist
       render_as: 'my_new_property',
-      # OPTIONAL reference to a helper method used to format the display of the text in the search results
-      # here my_new_property_helper method must exist in app/helpers, eg. in hyrax_helper.rb
+      # the `my_new_property_helper` method must exist in app/helpers, eg. in hyrax_helper.rb
       helper_method: 'my_new_property_helper',
-      # OPTIONAL mapping to a schema.org property to be used in embedded metadata
       schema_org: {
-        property: 'contributor' # the closest property match in schema.org is contributor
+        property: 'identifier'
       }
     }
 ```
 
 Add custom helper methods or renderers (in app/helpers/ and app/renderers) and add them to the property_mappings as shown above.
 
-The generator can be re-run without overwriting the model file using the --skip_model option
+The generator can be re-run without overwriting the model and indexer files using the --skip_model option
 
 This will update the form, presenter, catalog_controller, attribute_rows and locales with the new property.
 
-### Adding New Local Properties
-
-Requires a few steps (although fewer than doing this manually!):
-
-* Add the new local property into the Model
-* Optionally add any custom indexing into the Indexer
-* Add the new property into the SolrDocument
-* Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) - as shown above
-* Run the Work Generator (with --skip_model to leave local changes to the model and indexer in place)
 
 ### What Not To Do
 
@@ -153,7 +187,7 @@ This generator makes the following changes to your application:
 4. Copies the authority services into app/services/
 
 ```
-Run with:
+Run:
 rails generate dog_biscuits:authority
 ```
 
@@ -164,7 +198,7 @@ This generator makes the following changes to your application:
 1. Creates files needed for the forms.
 
 ```
-# Run with:
+# Run:
 rails generate dog_biscuits:edit_fields_and_inputs
 ```
 
@@ -176,7 +210,7 @@ This generator makes the following changes to your application:
 2. Injects facet, show and index fields using confingured properties
 
 ```
-# Run with:
+# Run:
 rails generate dog_biscuits:catalog_controller
 ```
 
@@ -188,7 +222,7 @@ This generator makes the following changes to your application:
 2. Injects schema_org metadata for all properties where this information is configured in property_mappings
 
 ```
-# Run with:
+# Run:
 rails generate dog_biscuits:schema_org
 ```
 
@@ -239,7 +273,7 @@ This generator makes the following changes to your application:
 ```
 # Run with the model name as an attribute:
 rails generate dog_biscuits:work ConferenceItem
-# Skip generating the model and indexer with:
+# Skip generating the model and indexer:
 rails generate dog_biscuits:work ConferenceItem --skip_model
 ```
 
