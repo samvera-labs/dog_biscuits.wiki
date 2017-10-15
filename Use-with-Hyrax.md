@@ -30,8 +30,7 @@ Select the models you want to use in your application - see the comments in the 
   config.selected_models = ['ConferenceItem']
 ```
 
-**Add to or remove facets ** 
-
+**Add to or remove facets**
 ```
   config.facet_properties += [:property_to_add]
   config.facet_properties -= [:property_to_remove]
