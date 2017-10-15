@@ -94,17 +94,22 @@ This generator makes the following changes to your application:
 2. Injects schema_org metadata for all properties where this information is configured in property_mappings
 
 ### Locales Generator
-        This generator can be run for an existing Model, or for All models (with All).
-        This generator makes the following changes to your application
-            where information is available in property_mappings:
-             1. Injects labels and help_text into the en locale for the given model.
-             2. Injects new labels into the en blacklight locale.
+
+This generator can be run for an existing Model, or for All models (with All).
+
+This generator makes the following changes to your application where information is available in property_mappings:
+
+1. Injects labels and help_text into the en locale for the given model.
+2. Injects new labels into the en blacklight locale.
 
 ### Attribute Rows Generator
-        This generator can be run for an existing Model, or for All models (with All).
-        This generator makes the following changes to your application:
-            1. Creates an _attribute_rows.html.erb file for the given Work
-            2. Injects a row for each attribute where information is available in property_mappings
+
+This generator can be run for an existing Model, or for All models (with All).
+
+This generator makes the following changes to your application:
+
+1. Creates an _attribute_rows.html.erb file for the given Work
+2. Injects a row for each attribute where information is available in property_mappings
 
 ### Examples:
 * rails generate dog_biscuits:install
@@ -118,24 +123,27 @@ This generator makes the following changes to your application:
 * rails generate dog_biscuits:attribute_rows All
 * rails generate dog_biscuits:attribute_rows ConferenceItem
 
-Description:
-    The DogBiscuits Work generator makes the following changes to your application:
-    1. Checks that the requested Work is supported by DogBiscuits
-    2. Runs the Hyrax generator for the given model
-    3. Creates a new model, form and indexer to replace the Hyrax one
-    4. Injects properties into the Hyrax-generated presenter
-    5. Creates an attribute_rows view file using the configured properties for the work
-    6. Updates the schema_org config, blacklight (en) locale and work (en) locale using the configured properties for the work
-    7. Updates the catalog controller with the configured properties for the work
+### Work Generator
+
+This generator makes the following changes to your application:
+
+1. Checks that the requested Work is supported by DogBiscuits
+2. Runs the Hyrax generator for the given model
+3. Creates a new model, form and indexer to replace the Hyrax one
+4. Injects properties into the Hyrax-generated presenter
+5. Creates an attribute_rows view file using the configured properties for the work
+6. Updates the schema_org config, blacklight (en) locale and work (en) locale using the configured properties for the work
+7. Updates the catalog controller with the configured properties for the work
 
 Example:
-    rails generate dog_biscuits:work ConferenceItem
+* rails generate dog_biscuits:work ConferenceItem
 
 Making changes post-generation:
-    You can re-run the generator with the --force or -f flag to update the existing files.
-    This may be useful, for example:
-        where you wish to locally remove, or configure the order of properties in the form
-        where you wish to add a local renderer or change a label in the property_mappings config
+    
+You can re-run the generator with the --force or -f flag to update the existing files.
+This may be useful, for example:
+* where you wish to locally remove, or configure the order of properties in the form
+* where you wish to add a local renderer or change a label in the property_mappings config
 
 Adding local properties
     Add the local property into the model (in app/models/)
