@@ -19,14 +19,91 @@ Don't worry if you've gone straight to step (2), or want to make configuration c
 
 You will likely want to do some custom configuration, such as choose the properties that appear on the form and show pages, or change the facets and search results. DogBiscuits supports this through generators too.
 
+Configuration happens in `config/initializers/dog_biscuits.rb`
+
+
+
+Making changes post-generation:
+    
+You can re-run the generator with the --force or -f flag to update the existing files.
+This may be useful, for example:
+* where you wish to locally remove, or configure the order of properties in the form
+* where you wish to add a local renderer or change a label in the property_mappings config
+
+Adding local properties
+* Add the local property into the model (in `app/models/`)
+* Add an attribute into the solr_document (`app/models/solr_document.rb`)
+* Add the property to the config (`config/initializers/dog_biscuits.rb`)
+
+For example, to confugure a new property for ConferenceItem
+
+In `app/models/conference_item.rb`
+
+```
+  property :my_new_property, predicate: ::RDF::URI('http://example.com/myNewProperty') do |index|
+    index.as :stored_searchable, :facetable
+  end
+```
+
+In `app/models/solr_document.rb`
+
+```
+  def my_new_property
+    self[Solrizer.solr_name('my_new_property')]
+  end
+```
+
+In `config/initializers/dog_biscuits.rb`:
+
+```
+  # properties list
+  config.conference_item_properties += [:my_new_property]
+  # required properties list
+
+  config.conference_item_properties_required += [:my_new_property]
+
+  # make it a facet
+  config.facet_properties += [:my_new_property]
+
+  # show in search results
+  config.index_properties += [:my_new_property]
+  
+  # property_mappings
+  config.property_mappings[:my_new_property] =
+    {
+      # REQUIRED only if the property will appear in search results; a string formatted as per the example shown
+      index: "('my_new_property', :stored_searchable)",
+      # OPTIONAL label for use in the form, show page, search results and facet
+      label: 'My New Property',
+      # OPTIONAL help_text for use in the form
+      help_text: 'Use this to describe new properties',
+      # OPTIONAL reference to a renderer used to format the display of the text in the show page
+      # here app/renderers/new_property_attribute_renderer.rb must exist
+      render_as: 'my_new_property',
+      # OPTIONAL reference to a helper method used to format the display of the text in the search results
+      # here my_new_property_helper method must exist in app/helpers, eg. in hyrax_helper.rb
+      helper_method: 'my_new_property_helper',
+      # OPTIONAL mapping to a schema.org property to be used in embedded metadata
+      schema_org: {
+        property: 'contributor' # the closest property match in schema.org is contributor
+      }
+    }
+```
+
+Add custom helper methods or renderers (in app/helpers/ and app/renderers) and add them to the property_mappings as shown above.
+
+The generator can be re-run without overwriting the model file using the --skip_model option
+
+This will update the form, presenter, catalog_controller, attribute_rows and locales with the new property.
+
 ### Adding New Local Properties
 
- requires a few steps (although fewer than doing this manually!):
+Requires a few steps (although fewer than doing this manually!):
 
 * Add the new local property into the Model
 * Optionally add any custom indexing into the Indexer
 * Add the new property into the SolrDocument
-* Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`)
+* Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) - as shown above
 * Run the Work Generator (with --skip_model to leave local changes to the model and indexer in place)
 
 ### What Not To Do
@@ -42,7 +119,6 @@ If you want to manage your works with DogBiscuits, don't manually edit:
 
 If you do, you won't be able to use the generators without overwriting your local changes.
 
-
 ## The Generators And What They Do
 
 ### Install Generator
@@ -54,6 +130,9 @@ This generator makes the following changes to your application:
 3. Includes DogBiscuits::ExtendedSolrDocument in the SolrDocument
 4. Runs the authorities, edit_fields_and_inputs and schema_org generators
 5. Adds two view files as a temporary fix.
+
+Run with:
+* rails generate dog_biscuits:install
 
 ### Regenerate All Generator
 
@@ -73,11 +152,21 @@ This generator makes the following changes to your application:
 3. Sets up references to the authority concept_schemes in config/dog_biscuits.yml
 4. Copies the authority services into app/services/
 
+```
+Run with:
+rails generate dog_biscuits:authority
+```
+
 ### Edit Fields and Inputs Generator
 
 This generator makes the following changes to your application:
 
 1. Creates files needed for the forms.
+
+```
+# Run with:
+rails generate dog_biscuits:edit_fields_and_inputs
+```
 
 ### Catalog Controller Generator
 
@@ -86,12 +175,22 @@ This generator makes the following changes to your application:
 1. Creates a new app/controllers/catalog_controller.rb.
 2. Injects facet, show and index fields using confingured properties
 
+```
+# Run with:
+rails generate dog_biscuits:catalog_controller
+```
+
 ### Schema Org Generator
 
 This generator makes the following changes to your application:
 
 1. Creates a schema_org.yml file in ./config
 2. Injects schema_org metadata for all properties where this information is configured in property_mappings
+
+```
+# Run with:
+rails generate dog_biscuits:schema_org
+```
 
 ### Locales Generator
 
@@ -102,6 +201,13 @@ This generator makes the following changes to your application where information
 1. Injects labels and help_text into the en locale for the given model.
 2. Injects new labels into the en blacklight locale.
 
+```
+# Run all:
+rails generate dog_biscuits:locales All
+# Run one:
+rails generate dog_biscuits:locales ConferenceItem
+```
+
 ### Attribute Rows Generator
 
 This generator can be run for an existing Model, or for All models (with All).
@@ -111,17 +217,12 @@ This generator makes the following changes to your application:
 1. Creates an _attribute_rows.html.erb file for the given Work
 2. Injects a row for each attribute where information is available in property_mappings
 
-### Examples:
-* rails generate dog_biscuits:install
-* rails generate dog_biscuits:authority
-* rails generate dog_biscuits:edit_fields_and_inputs
-* rails generate dog_biscuits:catalog_controller
-* rails generate dog_biscuits:schema_org
-
-* rails generate dog_biscuits:locales All
-* rails generate dog_biscuits:locales ConferenceItem
-* rails generate dog_biscuits:attribute_rows All
-* rails generate dog_biscuits:attribute_rows ConferenceItem
+```
+# Run all:
+rails generate dog_biscuits:attribute_rows All
+# Run one:
+rails generate dog_biscuits:attribute_rows ConferenceItem
+```
 
 ### Work Generator
 
@@ -135,46 +236,12 @@ This generator makes the following changes to your application:
 6. Updates the schema_org config, blacklight (en) locale and work (en) locale using the configured properties for the work
 7. Updates the catalog controller with the configured properties for the work
 
-Example:
-* rails generate dog_biscuits:work ConferenceItem
+```
+# Run with the model name as an attribute:
+rails generate dog_biscuits:work ConferenceItem
+# Skip generating the model and indexer with:
+rails generate dog_biscuits:work ConferenceItem --skip_model
+```
 
-Making changes post-generation:
-    
-You can re-run the generator with the --force or -f flag to update the existing files.
-This may be useful, for example:
-* where you wish to locally remove, or configure the order of properties in the form
-* where you wish to add a local renderer or change a label in the property_mappings config
 
-Adding local properties
-    Add the local property into the model (in app/models/)
-    Add an attribute into the solr_document (app/models/solr_document.rb)
-    Add the property to the config (config/initializers/dog_biscuits.rb), eg:
-      # property mappings
-      config.property_mappings[:my_new_property] = {}
-      # properties list
-      config.work_properties += [:my_new_property]
-      # required properties list
-      config.work_properties_required += [:my_new_property]
-      # make it a facet
-      config.facet_properties += [:my_new_property]
-      # show in search results
-      config.index_properties += [:my_new_property]
-
-      eg.
-      # property_mappings
-      config.property_mappings[:my_new_property] =
-        {
-            index: "('new_property', :stored_sortable)"
-        }
-
-    Add custom helper methods or renderers (in app/helpers/ and app/renderers)
-      and add them to the property_mappings.
-
-    The generator can be re-run without overwriting the model file using the --skip_model option
-
-    This will update the form, presenter, catalog_controller, attribute_rows and locales with
-    the new property.
-
-Example:
-    rails generate dog_biscuits:work ConferenceItem --skip_model
 
