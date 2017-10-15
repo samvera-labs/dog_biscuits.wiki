@@ -8,9 +8,9 @@ DogBiscuits has generators to make this easier.
 
 You should have already run the DogBiscuits Install Generator. 
 
-The Hyrax application can be set-up with your chosen DogBiscuits works like so:
+Add your chosen DogBiscuits works to your Hyrax application like so:
 
-1. (Recommended) Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) to add your choices and customisations. See the 'Configuration' section, below for more details.
+1. (Recommended) Edit the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`) with your own preferences. See the 'Configuration' section, below for more details.
 2.  Run the Work Generator for each DogBiscuits Work you want in the application or run the Generate All for the models you have configured in step (1)
 
 Don't worry if you've gone straight to step (2), or want to make configuration changes later. You can re-run the work generator or generate_all generator any time. If you've customised the model and indexer, there is a --skip_model option to ensure the generator doesn't overwrite those changes.
