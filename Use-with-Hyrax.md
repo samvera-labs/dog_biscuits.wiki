@@ -126,21 +126,18 @@ The following example shows how each property_mapping should be constructed.
 ### Work-specific configuration 
 These configurations only apply to one Work type (using ConferenceItem as an example):
 
-**Change the properties used in the form and show page**
+**Properties in the form and show page**
 ```
-  # replace all of them - use this if you want to re-order them
+  # replace all of them - also use this if you want to re-order them
   config.conference_item_properties = [:chosen_property_1, :chosen_property_2]
   # remove some
   config.conference_item_properties -= [:chosen_property_1, :chosen_property_2]
 ```  
 
-**Add to or remove required properties**
+**Required properties: add, remove or replace required properties**
 ```  
   config.conference_item_properties_required += [:property_to_add]
   config.conference_item_properties_required += [:property_to_remove]
-```
-**Replace required properties**
-```
   config.conference_item_properties_required = [:chosen_property_1, :chosen_property_2]
 ```
 
