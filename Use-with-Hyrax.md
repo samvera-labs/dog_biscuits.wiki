@@ -49,36 +49,25 @@ _**Note:**_ When configuring properties, you cannot add properties that are not 
   config.selected_models = ['ConferenceItem']
 ```
 
-**Add to or remove facets**
+**Facets: add, remove or replace**
 ```
   config.facet_properties += [:property_to_add]
   config.facet_properties -= [:property_to_remove]
-```
-
-**Replace all facets with a new set**
-```
   config.facet_properties = [:chosen_property_1, :chosen_property_2]
 ```
 
-**Add to or remove from search results view**
+**Search results display: add, remove or replace**
 ```
   config.index_properties += [:property_to_add]
   config.index_properties -= [:property_to_remove]
-```
-
-**Replace all properties show in search results with a new set**
-```
   config.index_properties = [:chosen_property_1, :chosen_property_2]  
 ```
 
-**Change the list of fields to display as 'singular' in the form**
+**Singular properties: add, remove or replace the list of fields to display as 'singular' in the form**
 ie. where only a single value can be entered
 ```  
   config.singular_properties += [:property_to_make_singular]
   config.singular_properties -= [:property_to_stop_being_singular]
-```
-**Replace all singular properties with a new set**
-```
   config.singular_properties = [:chosen_property_1, :chosen_property_2]  
 ```
 
