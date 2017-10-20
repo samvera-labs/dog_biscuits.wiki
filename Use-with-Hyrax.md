@@ -244,7 +244,7 @@ Run with:
 
 This generator makes the following changes to your application:
 
-1. Runs the work generator for selected models configured in `onfig/initializers/dog_biscuits.rb`
+1. Runs the work generator for all `selected_models` configured in `config/initializers/dog_biscuits.rb`
 2. Runs the catalog_controller generator
 3. Runs the attribute_rows generator
 4. Runs the locales generator
@@ -253,7 +253,7 @@ This generator makes the following changes to your application:
 ```
 Run:
 rails generate dog_biscuits:generate_all
-Don't overwrite the models and indexers:
+# Don't overwrite the models and indexers:
 rails generate dog_biscuits:generate_all --skip_model
 ```
 
