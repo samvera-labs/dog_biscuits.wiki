@@ -4,9 +4,9 @@
 2. [write tests](#Tests_(1))
 3. [create the model](#Create_the_Model)
     1. add new properties (and tests)
-    2. add new authorities if needed
-    3. create the metadata and indexer concerns
-    4. Autoload any new models / concerns in dog_biscuits.rb
+    2. create the metadata concern 
+    3. create the indexer 
+    3. Autoload any new models / concerns in dog_biscuits.rb
 4. [pass tests](#Tests_(2))
 
 ## The Template
@@ -33,7 +33,7 @@ These templates attend to address these questions:
 * Write tests!!!
 * Create a mock object in /spec/factories/works.rb
 * Test concerns in 'support'
-* Add a spec test in /spec/models/works/MODEL_spec.rb
+* Add a spec test in /spec/lib/models/works/MODEL_spec.rb
 
 ## Create the Model
 
@@ -43,24 +43,22 @@ Create a model.rb where model is the name of the model (eg. thesis.rb)
   * for an agent, add it to the lib/dog_biscuits/models/authorities/agents folder
 
 The work model should contain:
-* includes statements for concerns
+* includes statement for `::Hydra::Works::WorkBehavior`
 * an rdf type value
 * a method that returns true for the name of the model
-* a custom indexer class named ModelIndexer (where model is the name of the new model, eg. ThesisIndexer
 
 In addition, the model may contain
 * extra methods and callbacks
 
-Create a concern to list all of the the metadata: lib/dog_biscuits/models/concerns/metadata_groups/add_MODEL_metadata.rb and include this in the model.rb
-* If the properties are already defined, include them in this file
-* Add any new properties, observing the conventions
-    * add individual concerns if the new properties are useful beyond the current model
-    * add to the model itself if they are specific to the current model 
-    (or, if there are a lot of properties create lib/dog_biscuits/models/concerns/metadata_groups/add_MODEL_properties.rb )
-    * name has_and_belongs_to_many relations as PROPERTY_resource
-* If the value of any of the properties should use a new file-based authority, add a yml into lib/generators/dog_biscuits/templates/config/authorities/ - [how to](Add-an-Authority.md)
-* If the value of any of the HABMs should use an object-based authority, define it in lib/dog_biscuits/services/terms.rb - [how to](Add-an-Authority.md)
-* Add indexes_model.rb into lib/dog_biscuits/models/concerns/indexers and specify any indexing rules
+* create a concern to list all of the the metadata, eg. 
+    * lib/dog_biscuits/models/concerns/model_property_sets/MODEL_metadata.rb
+* If the properties are already defined, include them in this file, otherwise
+    * add any new properties, observing the conventions
+        * add as individual concerns mixins
+        * OR, add to the model itself if they are specific to the current model 
+        (or, if there are a lot of properties create lib/dog_biscuits/models/concerns/property_sets/MODEL_metadata.rb)
+        * name has_and_belongs_to_many relations as PROPERTY_resource
+* Add an indexer class called MODEL_indexer in indexers and specify any indexing rules
 * Finally, autoload all new code in the correct place in lib/dog_biscuits.rb - if you don't do this, everything is broken
  
 ## Tests (2)
