@@ -132,12 +132,14 @@ These configurations only apply to one Work type (using ConferenceItem as an exa
   config.conference_item_properties = [:chosen_property_1, :chosen_property_2]
   # remove some
   config.conference_item_properties -= [:chosen_property_1, :chosen_property_2]
+  # add some, eg. new locally defined properties
+  config.conference_item_properties += [:new_property_1, :new_property_2]
 ```  
 
 **Required properties: add, remove or replace required properties**
 ```  
   config.conference_item_properties_required += [:property_to_add]
-  config.conference_item_properties_required += [:property_to_remove]
+  config.conference_item_properties_required -= [:property_to_remove]
   config.conference_item_properties_required = [:chosen_property_1, :chosen_property_2]
 ```
 
@@ -146,6 +148,7 @@ _**Note:**_ Making changes post-generation:
 If you have already generated the Work, you can re-run the generator with the --force or -f flag to update the existing files. This may be useful, for example:
 * where you wish to locally remove, or configure the order of properties in the form
 * where you wish to add a local renderer or change a label in the property_mappings config
+* use --skip_model if you've added new local properties to the model and/or indexer - these files won't be overwritten
 
 ### Adding New Local Properties
 
@@ -182,24 +185,20 @@ In `config/initializers/dog_biscuits.rb`:
   config.conference_item_properties += [:property_to_add]
   
   # make it a required field (optional)
-  config.facet_properties += [:property_to_facet]
+  config.conference_item_properties_required += [:property_to_facet]
 
   # add to the facets (optional)
-  config.conference_item_properties_required += [:property_to_index]
+  config.facet_properties += [:property_to_index]
 
   # add to the search results (optional)
   config.index_properties += [:property_to_add]
 
-  # add a property mapping (optional; required if adding the property to config.index_properties)
+  # add a property mapping (recommended; required if adding the property to config.index_properties)
   config.property_mappings[:my_new_property] =
     {
       index: "('my_new_property', :stored_searchable)",
       label: 'My Property Label',
       help_text: 'Use this to describe something or other',
-      # app/renderers/my_new_property_attribute_renderer.rb` must exist
-      render_as: 'my_new_property',
-      # the `my_new_property_helper` method must exist in app/helpers, eg. in hyrax_helper.rb
-      helper_method: 'my_new_property_helper',
       schema_org: {
         property: 'identifier'
       }
