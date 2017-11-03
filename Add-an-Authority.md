@@ -63,6 +63,7 @@ For a new object-based authority list:
   * Place
   * Concept ("an idea or notion; a unit of thought" SKOS ... something abstract, like a subject heading)
   * Project
+  * Event
  
 1) (b) If you need a new model, extend one of the existing ones (agent, concept) and add it into the 'has_many' list in ConceptScheme.
  
