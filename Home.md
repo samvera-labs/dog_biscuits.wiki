@@ -7,12 +7,14 @@ DogBiscuits is a gem for models and related code intended for use within a [Hyra
 The following documentation relates to the 'hyrax2' branch. This will become the 'master' branch once Hyrax 2 is formally released.
 
 * [Overview](Overview)
+* [Use DogBiscuits in a Hyrax Application](Use-with-Hyrax)
+* [Generators](Generators)
 
 How to:
 
 * [Add a Model](Add-a-Model)
 * [Add an Authority](Add-an-Authority)
-* [Use DogBiscuits in a Hyrax Application](Use-with-Hyrax)
+
 
 Some other stuff:
 
