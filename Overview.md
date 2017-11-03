@@ -1,6 +1,6 @@
 # Overview
 
-DogBiscuits :dog: :cookie: provides a set of re-usable components. The code makes heavy use of inheritance and mixins.
+DogBiscuits :dog: :cookie: provides a set of re-usable components for building new 'Works' in a hyrax application.
 
 - [Models](#Models)
   - [Authorities](#Authorities)
@@ -20,45 +20,30 @@ DogBiscuits :dog: :cookie: provides a set of re-usable components. The code make
 
 A range of models for common object types are provided. Models are grouped into four types:
 
-* Authorities
+* Works
 * Collections
 * FileSet
 * Authorities
 
-### Authorities
-
-Authorities are things which help describe Works, but that are are not classed as works themselves in the context of the repository (and so are not modelled as PCDM objects). 
-
-Authorities are loosely conceived as anything where we need to store more information than can be done a single literal property on a Work.
-
-* All authorities inherit from Authority, which in turn inherits from ActiveFedora::Base
-* All agent classes (people, organisations) inherit from Agent class, which in turn inherits from Authority.
-* Authorities MUST have a rdfs:label; concepts MUST have a skos:preflabel.
-* Authorities MUST be contained within a ConceptScheme if they are to be used with Questioning Authority.
-
-Current authority models are:
-* Agents (People, Organisations, Groups)
-* Concepts
-* Concept Schemes
-* Projects
-
-***Note***: 'Authorities' may not be the right term.
 
 ### Works
 
 Works represent resources proper, ie. the resources we are managing in our repository and want to describe, such as a thesis, the work depicted by an image, a dataset etc.
 
+Works correspond to what is generated with the Hyrax Work generator, and the dog_biscuits Work generator.
+
 Works adhere to [PCDM](https://github.com/duraspace/pcdm) and the [PCDM works extension](https://github.com/duraspace/pcdm/blob/master/pcdm-ext/works.rdf) as implimented by [Hydra::Works](https://github.com/projecthydra/hydra-works).
 
-* All works inherit from Work, which in turn inherits from ActiveFedora::Base
+* All works inherit from a based class (Work), which in turn inherits from ActiveFedora::Base
 * Works MUST have a title
-* Works include elements from Hyrax::WorkBehavior, in particular Hydra::Works::WorkBehavior, Hyrax::Noid and Hyrax::RequiredMetadata (soon to be CoreMetadata)
 
 Current work models are:
-* Dataset
+* Conference Item
+* Dataset (use with caution - this was developed for a specific use case)
 * Exam Paper
 * Journal Article
-* Package
+* Package (use with caution - this was developed for a specific use case)
+* Published Work
 * Thesis
 
 ### FileSets
@@ -69,11 +54,29 @@ It is included here to allow for addition of extra metadata (eg. content version
 
 See models/concerns/metadata_properties/dlib/main_file.rb for an example of a specialized relationship being used to indicate which FileSet contains the 'main' file (eg. the thesis, rather than any ancillary files).
 
+Extra work would be needed to use the DogBiscuits::FileSet in a Hyrax application.
+
 ### Collections
 
-Collections are collections of Works. They cannot directly contain FileSets. This class does not stray far from Hyrax::Collection and includes Hyrax::CollectionBehavior.
+Do not use. Needs further testing.
 
-* Collections MUST have a title.
+### Authorities
+
+Authorities are things which help describe Works, but that are are not classed as works themselves in the context of the repository (and so are not modelled as PCDM objects). 
+
+Authorities are loosely conceived as anything where we need to store more information than can be done a single literal property on a Work and where we want to do that as objects in our Fedora repository.
+
+* All authorities inherit from an Authority class, which in turn inherits from ActiveFedora::Base
+* All agent classes (people, organisations) inherit from Agent class, which in turn inherits from Authority.
+
+* Authorities MUST be contained within a ConceptScheme if they are to be used with Questioning Authority.
+
+Current authority models are:
+* Agents (People, Organisations, Groups)
+* Concepts
+* Concept Schemes
+* Projects
+* Events
 
 ## Concerns
 
@@ -82,16 +85,16 @@ The Models are built-up of concerns like Lego.
 The Concerns folder is structured for human navigation, like so:
 
 * concerns/behaviours - validation and behaviours
-* concerns/indexers - custom indexing rules
-* concerns/metadata_groups - groups of concerns or properties
 * concerns/metadata_properties contains individual properties organised into directories by scheme name (eg. dc)
+* concerns/model_property_sets - groups of concerns or properties for a specific model
 
 As a general rule:
 * if a metadata property is useful across multiple models, it will have it's own concern file (eg. metadata_properties/premis/has_restriction)
-* if a property is specific to a single model (and its children) it will be specified on the model itself or in a metadata_groupings concern
+* if a property is specific to a single model (and its children) it will be specified on the model itself or in a metadata_properties/property_sets concern
 
-***Note***: In some cases, a number of properties might be togther in a single concern. This might be confusing and it may 
-be better to separate them out especially in cases where the predicates come frm different schemes (cf. creator, keyword_subject)
+## Indexers
+
+Indexer classes for each Work model are where we can add special indexing rules.
 
 ## Callbacks
 
@@ -107,7 +110,7 @@ Each property defined in the models needs to come from a vocab. There are three 
 
 The aim is always to use existing properties/predicates wherever possible but some Vocabs have been defined locally. 
 
-***Note:*** New properties should be reviewd for includsion in the Hydra Vocab Manager.
+***Note:*** New properties should be submitted to the URI working group.
 
 ## Validators
 
@@ -138,15 +141,7 @@ TermsService contains all of the code needed to use questioning_authority with t
 
 ## Generators
 
-There is currently a single generator for DogBiscuits :dog: :cookie:.
-
-The generator does the following things in the calling application:
-
-* sets up all of the terms lists from the Terms Service above
-* adds the correct classes into place
-* creates a config yml file to contain the ids for each terms list (concept scheme)
-* adds an initializer to load the classes and yml file
-* TODO run a rake task to find/create the terms lists (concept scheme) objects and update the yml file with the ids
+These are documented in the [Generators](https://github.com/ULCC/dog_biscuits/wiki/Generators) page
 
 ## Rake Tasks
 
