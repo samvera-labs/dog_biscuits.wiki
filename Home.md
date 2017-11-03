@@ -16,16 +16,10 @@ How to:
 * [Add an Authority](Add-an-Authority)
 
 
-Some other stuff:
+Also:
 
 * [The Anatomy of a Model](The-Anatomy-of-a-Model)
 * [Properties, Relations and Authorities](Properties_Relations_Authorities) - thoughts on approaches
-
-## Next Steps
-
-* Get feedback
-* Extend the code and generator with js, inputs, fields and renderers (issue #6)
-* Create a 'Work' generator to augment the Hyrax Work generator with DogBiscuits code (issue #7)
 
 DogBiscuits is inspired by my dogs :dog: :dog: (Matilda B. Scruff and Scrabble F. Scruff) and their love of biscuits :cookie: :cookie: . 
 It needs a better name.
