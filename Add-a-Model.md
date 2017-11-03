@@ -4,7 +4,7 @@
 2. [write tests](#Tests_(1))
 3. [create the model](#Create_the_Model)
     1. add new properties (and tests)
-    2. create the metadata concern 
+    2. create the metadata concerns
     3. create the indexer 
     3. Autoload any new models / concerns in dog_biscuits.rb
 4. [pass tests](#Tests_(2))
@@ -30,9 +30,9 @@ These templates attend to address these questions:
 * What is the object of the property? (free-text, a value from a controlled list, another object in the repository)
 
 ## Tests (1)
-* Write tests!!!
+* Write tests
 * Create a mock object in /spec/factories/works.rb
-* Test concerns in 'support'
+* Test properties in 'support' - follow the same pattern used for other properties
 * Add a spec test in /spec/lib/models/works/MODEL_spec.rb
 
 ## Create the Model
@@ -55,9 +55,11 @@ In addition, the model may contain
 * If the properties are already defined, include them in this file, otherwise
     * add any new properties, observing the conventions
         * add as individual concerns mixins
-        * OR, add to the model itself if they are specific to the current model 
-        (or, if there are a lot of properties create lib/dog_biscuits/models/concerns/property_sets/MODEL_metadata.rb)
+        * OR, add to the model itself if they are super-specific to the current model 
+        (or, if there are a lot of super-specific properties create lib/dog_biscuits/models/concerns/property_sets/MODEL_metadata.rb)
         * name has_and_belongs_to_many relations as PROPERTY_resource
+    * add new properties to models/concerns/extended_solr_document.rb
+    * add new properties to property_mappings/property_mappings.rb
 * Add an indexer class called MODEL_indexer in indexers and specify any indexing rules
 * Finally, autoload all new code in the correct place in lib/dog_biscuits.rb - if you don't do this, everything is broken
  
