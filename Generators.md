@@ -28,7 +28,7 @@ This generator makes the following changes to your application:
 Run:
 rails generate dog_biscuits:generate_all
 # Don't overwrite the models and indexers:
-rails generate dog_biscuits:generate_all --skip_model
+rails generate dog_biscuits:generate_all --skipmodel
 ```
 
 ### Authority Generator:
@@ -128,5 +128,5 @@ This generator makes the following changes to your application:
 # Run with the model name as an attribute:
 rails generate dog_biscuits:work ConferenceItem
 # Skip generating the model and indexer:
-rails generate dog_biscuits:work ConferenceItem --skip_model
+rails generate dog_biscuits:work ConferenceItem --skipmodel
 ```
