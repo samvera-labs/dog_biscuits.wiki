@@ -79,7 +79,7 @@ ie. where only a single value can be entered
       label: 'My Property Label',
       help_text: 'Use this to describe something or other',
       render_as: 'my_changed_property',
-      helper_method: 'my_new_property_helper',
+      helper_method: 'my_changed_property_helper',
       schema_org: {
         property: 'contributor' # the closest property match in schema.org is contributor
       }
