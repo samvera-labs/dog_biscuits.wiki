@@ -28,7 +28,7 @@ OR
 rails generate dog_biscuits:generate_all
 ```
 
-Don't worry if you've gone straight to step (2), or want to make configuration changes later. You can re-run the work generator or generate_all generator any time. If you've customised the model and indexer, eg. with local properties, there is a --skip_model option to ensure the generator doesn't overwrite those changes.
+Don't worry if you've gone straight to step (2), or want to make configuration changes later. You can re-run the work generator or generate_all generator any time. If you've customised the model and indexer, eg. with local properties, there is a --skipmodel option to ensure the generator doesn't overwrite those changes.
 
 _Do I have to run the Hyrax work generator?_ No. The DogBiscuits work generator runs the Hyrax work generator for you. If you've already done it, that's fine too.
 
@@ -148,7 +148,7 @@ _**Note:**_ Making changes post-generation:
 If you have already generated the Work, you can re-run the generator with the --force or -f flag to update the existing files. This may be useful, for example:
 * where you wish to locally remove, or configure the order of properties in the form
 * where you wish to add a local renderer or change a label in the property_mappings config
-* use --skip_model if you've added new local properties to the model and/or indexer - these files won't be overwritten
+* use --skipmodel if you've added new local properties to the model and/or indexer - these files won't be overwritten
 
 ### Adding New Local Properties
 
@@ -158,7 +158,7 @@ Requires a few steps (although fewer than doing this manually!):
 * Optionally add any custom indexing into the Indexer
 * Add the property into the SolrDocument (`app/models/solr_document.rb`)
 * Add the property to the DogBiscuits configuration file (`config/initializers/dog_biscuits.rb`)
-* Run the Work Generator (with --skip_model to leave local changes to the model and indexer in place)
+* Run the Work Generator (with --skipmodel to leave local changes to the model and indexer in place)
 
 For example, to add a property called 'my_new_property' to ConferenceItem
 
@@ -207,7 +207,7 @@ In `config/initializers/dog_biscuits.rb`:
 
 Add custom helper methods or renderers (in app/helpers/ and app/renderers) and add them to the property_mappings as shown above.
 
-The generator can be re-run without overwriting the model and indexer files using the --skip_model option
+The generator can be re-run without overwriting the model and indexer files using the --skipmodel option
 
 This will update the form, presenter, catalog_controller, attribute_rows and locales with the new property.
 
