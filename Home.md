@@ -4,7 +4,7 @@ Welcome to the Dog Biscuits wiki :dog: :cookie:
 
 DogBiscuits is a gem for models and related code intended for use within a [Hyrax 2](http://hyr.ax) (or Hyku) application.
 
-The following documentation relates to the 'hyrax2' branch. This will become the 'master' branch once Hyrax 2 is formally released.
+The following documentation works with Hyrax 2.x.
 
 * [Overview](Overview)
 * [Use DogBiscuits in a Hyrax Application](Use-with-Hyrax)
