@@ -1,6 +1,6 @@
 # How to Add a Model
 
-1. [create a template for the model](#The_Template)
+1. [create a template for the model](#Create_A_Template)
 2. [write tests](#Tests_(1))
 3. [create the model](#Create_the_Model)
     1. add new properties (and tests)
@@ -9,7 +9,7 @@
     3. Autoload any new models / concerns in dog_biscuits.rb
 4. [pass tests](#Tests_(2))
 
-## The Template
+## Create A Template
 
 Before writing any code, it's sensible to establish the requirements for the new model.
 
@@ -52,6 +52,7 @@ In addition, the model may contain
 
 * create a concern to list all of the the metadata, eg. 
     * lib/dog_biscuits/models/concerns/model_property_sets/MODEL_metadata.rb
+
 * If the properties are already defined, include them in this file, otherwise
     * add any new properties, observing the conventions
         * add as individual concerns mixins
@@ -60,8 +61,11 @@ In addition, the model may contain
         * name has_and_belongs_to_many relations as PROPERTY_resource
     * add new properties to models/concerns/extended_solr_document.rb
     * add new properties to property_mappings/property_mappings.rb
+
 * Add an indexer class called MODEL_indexer in indexers and specify any indexing rules
-* Add to the available models list in lib/dog_biscuits/configuration.rb and add MODEL_properties and MODEL_properties_required
+
+* Add to the available models list in lib/dog_biscuits/configuration.rb and add MODEL_properties and MODEL_properties_required; also to the configuration_spec
+
 * Finally, autoload all new code in the correct place in lib/dog_biscuits.rb - if you don't do this, everything is broken
  
 ## Tests (2)
