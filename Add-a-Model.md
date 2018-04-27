@@ -61,7 +61,8 @@ In addition, the model may contain
     * add new properties to models/concerns/extended_solr_document.rb
     * add new properties to property_mappings/property_mappings.rb
 * Add an indexer class called MODEL_indexer in indexers and specify any indexing rules
-* Finally, autoload all new code in the correct place in lib/dog_biscuits.rb and add to the available models list in lib/dog_biscuits/configuration.rb - if you don't do this, everything is broken
+* Add to the available models list in lib/dog_biscuits/configuration.rb and add MODEL_properties and MODEL_properties_required
+* Finally, autoload all new code in the correct place in lib/dog_biscuits.rb - if you don't do this, everything is broken
  
 ## Tests (2)
 * Make sure tests pass!  
