@@ -1,6 +1,6 @@
 # Overview
 
-DogBiscuits :dog: :cookie: provides a set of re-usable components for building new 'Works' in a hyrax application.
+DogBiscuits :dog: :cookie: provides a set of re-usable components for adding 'Works' to Hyrax applications.
 
 - [Models](#Models)
   - [Authorities](#Authorities)
@@ -39,26 +39,27 @@ Works adhere to [PCDM](https://github.com/duraspace/pcdm) and the [PCDM works ex
 
 Current work models are:
 * Conference Item
-* Dataset (use with caution - this was developed for a specific use case)
+* Dataset
+* Digital Archival Object (developed to represent an EAD DAO, referenced by an archival item description)
 * Exam Paper
 * Journal Article
-* Package (use with caution - this was developed for a specific use case)
+* Package (developed to represent an AIP/DIP from Archivematica)
 * Published Work
 * Thesis
 
 ### FileSets
 
-There is only one FileSet class. This class does not stray far from Hyrax::FileSet and includes Hyrax::FileSetBehavior. FileSets must be a member of a Work. 
+There is only one FileSet class. This class currently does not stray far from Hyrax::FileSet and includes Hyrax::FileSetBehavior. FileSets must be a member of a Work. 
 
 It is included here to allow for addition of extra metadata (eg. content version for journal articles) and also for specialized relationships between a Work and a FileSet.
 
 See models/concerns/metadata_properties/dlib/main_file.rb for an example of a specialized relationship being used to indicate which FileSet contains the 'main' file (eg. the thesis, rather than any ancillary files).
 
-Extra work would be needed to use the DogBiscuits::FileSet in a Hyrax application.
+* Please Note: DogBiscuits::FileSet has not been used in a Hyrax application and would require extra work for it to be supported fully with a generator.
 
 ### Collections
 
-Do not use. Needs further testing.
+Do not use. WIP.
 
 ### Authorities
 
@@ -77,6 +78,8 @@ Current authority models are:
 * Concept Schemes
 * Projects
 * Events
+
+In the current implementation, authorities are completely independent of Works/FileSets/Collections. They can, however be used to populate an auto-suggest field using questioning authority in a Hyrax application.
 
 ## Concerns
 
@@ -110,7 +113,7 @@ Each property defined in the models needs to come from a vocab. There are three 
 
 The aim is always to use existing properties/predicates wherever possible but some Vocabs have been defined locally. 
 
-***Note:*** New properties should be submitted to the URI working group.
+***Note:*** New properties should be submitted to the [Samvera URI Management Working Group](https://wiki.duraspace.org/display/samvera/URI+Management+Working+Group).
 
 ## Validators
 
@@ -141,7 +144,7 @@ TermsService contains all of the code needed to use questioning_authority with t
 
 ## Generators
 
-These are documented in the [Generators](https://github.com/ULCC/dog_biscuits/wiki/Generators) page
+These are documented in the [Generators](https://github.com/samvera-labs/dog_biscuits/wiki/Generators) page
 
 ## Rake Tasks
 
