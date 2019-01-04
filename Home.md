@@ -17,6 +17,7 @@ How to:
 
 Also:
 
+* [i18n Translations](i18n-Translations)
 * [The Anatomy of a Model](The-Anatomy-of-a-Model)
 * [Properties, Relations and Authorities](Properties_Relations_Authorities) - thoughts on approaches
 
