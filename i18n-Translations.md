@@ -4,9 +4,11 @@
 
 i18n Translations have been generated to match languages supported in Hyrax for all default labels and help_text defined in `lib/dog_biscuits/property_mappings/property_mappings.rb`
 
+These are added to the local application with the install generator (although the .en. locale will be overwritten by subsequent runs of the work generator).
+
 ## Updating i18n Translations in Dog Biscuits
 
-When a new property is added or an existing label or help_text is changed, it needs to be added to or changed in `config/locales/dog_biscuits.en.yml`. The easiest way to do this is copy the file from the .internal_test_app built during testing (`.internal_test_app/config/locales/dog_biscuits.em.yml`).
+When a new property is added or an existing label or help_text is changed, it needs to be added to or changed in `lib/generators/dog_biscuits/templates/config/locales/dog_biscuits.en.yml`. The easiest way to do this is copy the file from the .internal_test_app built during testing (`.internal_test_app/config/locales/dog_biscuits.em.yml`).
 
 Once this is done, run:
 
